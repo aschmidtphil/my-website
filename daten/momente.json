@@ -443,7 +443,8 @@
             "reviewed": true,
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261221-181752",
-            "sourceFrameSeconds": 19.5
+            "sourceFrameSeconds": 19.5,
+            "retouched": "Finger am oberen rechten Bildrand (ca. 4,4–10 s) entfernt"
           }
         },
         {
