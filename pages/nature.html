@@ -4,6 +4,19 @@
     <p class="page-desc">Reisen, Alltag und Augenblicke – festgehalten in Bildern, Videos und Worten.</p>
   </div>
   <div class="momente-wrap">
+    <!-- Umschalter Status/Karte; erscheint erst, wenn das Archiv Karten enthält (js/momente.js). -->
+    <div class="momente-ansicht" id="momente-ansicht" role="group" aria-label="Ansicht wählen" hidden>
+      <button type="button" data-ansicht="status" aria-pressed="true">📱 Status</button>
+      <button type="button" data-ansicht="karte" aria-pressed="false">🗺️ Karte</button>
+    </div>
     <p class="momente-hinweis" id="momente-state" role="status">Archiv wird geladen …</p>
     <div class="momente-grid" id="momente-grid" aria-label="Archivierte Statusmeldungen"></div>
+    <section class="momente-karte" id="momente-karte" aria-label="Reisekarte" hidden>
+      <div class="momente-reisen" id="momente-reisen" role="group" aria-label="Reise wählen"></div>
+      <div class="momente-karte-buehne">
+        <div class="momente-karte-flaeche" id="momente-karte-flaeche"></div>
+        <div class="momente-karte-panel" id="momente-karte-panel" aria-live="polite"></div>
+      </div>
+      <p class="momente-karte-fuss">Punkte zeigen die Sehenswürdigkeit, nicht den genauen Aufnahmeort. Unterkünfte nur auf Ortsebene. Kartenkacheln: OpenStreetMap (siehe Datenschutz).</p>
+    </section>
   </div>

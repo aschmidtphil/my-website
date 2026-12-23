@@ -115,7 +115,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 18.5
-          }
+          },
+          "ort": "lp-galga"
         },
         {
           "type": "image",
@@ -132,7 +133,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 22.5
-          }
+          },
+          "ort": "lp-nogales"
         },
         {
           "type": "image",
@@ -149,7 +151,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 25.5
-          }
+          },
+          "ort": "lp-las-nieves"
         },
         {
           "type": "image",
@@ -166,7 +169,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 28.5
-          }
+          },
+          "ort": "lp-nogales"
         },
         {
           "type": "image",
@@ -183,7 +187,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 30.0
-          }
+          },
+          "ort": "lp-las-nieves"
         },
         {
           "type": "image",
@@ -200,7 +205,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 33.0
-          }
+          },
+          "ort": "lp-las-nieves"
         },
         {
           "type": "image",
@@ -283,7 +289,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 45.5
-          }
+          },
+          "ort": "lp-nogales"
         },
         {
           "type": "video",
@@ -298,7 +305,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261223-012438",
             "sourceFrameSeconds": 49.0
-          }
+          },
+          "ort": "lp-nogales"
         },
         {
           "type": "image",
@@ -348,7 +356,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261221-181752",
             "sourceFrameSeconds": 0.5
-          }
+          },
+          "ort": "lp-cumbrecita"
         },
         {
           "type": "image",
@@ -365,7 +374,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261221-181752",
             "sourceFrameSeconds": 4.5
-          }
+          },
+          "ort": "lp-cumbrecita"
         },
         {
           "type": "image",
@@ -412,7 +422,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261221-181752",
             "sourceFrameSeconds": 13.5
-          }
+          },
+          "ort": "lp-cumbrecita"
         },
         {
           "type": "image",
@@ -445,7 +456,8 @@
             "sourceRecordingRef": "wa-20261221-181752",
             "sourceFrameSeconds": 19.5,
             "retouched": "Finger am oberen rechten Bildrand (ca. 4,4–10 s) entfernt"
-          }
+          },
+          "ort": "lp-bejenado"
         },
         {
           "type": "image",
@@ -462,7 +474,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261221-181752",
             "sourceFrameSeconds": 22.5
-          }
+          },
+          "ort": "lp-bejenado"
         },
         {
           "type": "image",
@@ -630,7 +643,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 6.0
-          }
+          },
+          "ort": "lp-time"
         },
         {
           "type": "image",
@@ -647,7 +661,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 9.0
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "video",
@@ -662,7 +677,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 12.0
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "image",
@@ -679,7 +695,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 15.0
-          }
+          },
+          "ort": "lp-san-antonio"
         },
         {
           "type": "image",
@@ -696,7 +713,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 16.5
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "image",
@@ -713,7 +731,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 19.5
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "video",
@@ -728,7 +747,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 26.5
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "image",
@@ -745,7 +765,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 30.0
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "video",
@@ -760,7 +781,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 33.0
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "image",
@@ -794,7 +816,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 39.0
-          }
+          },
+          "ort": "lp-roque"
         },
         {
           "type": "image",
@@ -828,7 +851,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 45.0
-          }
+          },
+          "ort": "lp-los-llanos"
         },
         {
           "type": "image",
@@ -845,7 +869,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 47.0
-          }
+          },
+          "ort": "lp-los-llanos"
         },
         {
           "type": "image",
@@ -862,7 +887,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261220-173126",
             "sourceFrameSeconds": 49.5
-          }
+          },
+          "ort": "lp-los-llanos"
         }
       ]
     },
@@ -895,7 +921,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 0.5
-          }
+          },
+          "ort": "lp-san-antonio"
         },
         {
           "type": "video",
@@ -910,7 +937,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 3.0
-          }
+          },
+          "ort": "lp-san-antonio"
         },
         {
           "type": "image",
@@ -927,7 +955,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 10.0
-          }
+          },
+          "ort": "lp-san-antonio"
         },
         {
           "type": "image",
@@ -944,7 +973,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 13.5
-          }
+          },
+          "ort": "lp-san-antonio"
         },
         {
           "type": "image",
@@ -961,7 +991,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 15.5
-          }
+          },
+          "ort": "lp-vulkanweg"
         },
         {
           "type": "image",
@@ -978,7 +1009,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 17.5
-          }
+          },
+          "ort": "lp-vulkanweg"
         },
         {
           "type": "image",
@@ -1010,7 +1042,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 23.0
-          }
+          },
+          "ort": "lp-salinas"
         },
         {
           "type": "image",
@@ -1027,7 +1060,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 29.5
-          }
+          },
+          "ort": "lp-vulkanweg"
         },
         {
           "type": "video",
@@ -1042,7 +1076,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 34.0
-          }
+          },
+          "ort": "lp-salinas"
         },
         {
           "type": "video",
@@ -1057,7 +1092,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 52.0
-          }
+          },
+          "ort": "lp-vulkanweg"
         },
         {
           "type": "video",
@@ -1072,7 +1108,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261219-171328",
             "sourceFrameSeconds": 60.0
-          }
+          },
+          "ort": "lp-san-antonio"
         }
       ]
     },
@@ -1122,7 +1159,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 5.5
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1139,7 +1177,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 10.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1173,7 +1212,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 16.5
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1190,7 +1230,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 19.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1207,7 +1248,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 22.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1224,7 +1266,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 24.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1241,7 +1284,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 25.5
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1258,7 +1302,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 29.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1275,7 +1320,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 32.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1292,7 +1338,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 34.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1309,7 +1356,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 36.5
-          }
+          },
+          "ort": "lp-cascada"
         },
         {
           "type": "image",
@@ -1326,7 +1374,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 39.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1343,7 +1392,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 41.0
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1360,7 +1410,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 44.5
-          }
+          },
+          "ort": "lp-angustias"
         },
         {
           "type": "image",
@@ -1377,7 +1428,8 @@
             "matchMethod": "geometric-feature-match-and-visual-review",
             "sourceRecordingRef": "wa-20261218-193137",
             "sourceFrameSeconds": 45.5
-          }
+          },
+          "ort": "lp-angustias"
         }
       ]
     },
@@ -2148,7 +2200,8 @@
             "sourceFrameSeconds": 1
           },
           "alt": "Selfie mit farbigen Lichtprojektionen",
-          "duration": 8.166666666666666
+          "duration": 8.166666666666666,
+          "ort": "jp-biovortex"
         },
         {
           "type": "video",
@@ -2163,7 +2216,8 @@
             "reviewed": true,
             "sourceRecordingRef": "wa-20260916-233614",
             "sourceFrameSeconds": 12
-          }
+          },
+          "ort": "jp-biovortex"
         },
         {
           "type": "video",
@@ -2178,7 +2232,8 @@
             "reviewed": true,
             "sourceRecordingRef": "wa-20260916-233614",
             "sourceFrameSeconds": 14
-          }
+          },
+          "ort": "jp-biovortex"
         },
         {
           "type": "video",
@@ -2193,7 +2248,8 @@
             "reviewed": true,
             "sourceRecordingRef": "wa-20260916-233614",
             "sourceFrameSeconds": 15
-          }
+          },
+          "ort": "jp-biovortex"
         },
         {
           "type": "image",
@@ -2210,7 +2266,8 @@
             "sourceFrameSeconds": 16
           },
           "alt": "Selfie im Museum",
-          "duration": 15.11111111111111
+          "duration": 15.11111111111111,
+          "ort": "jp-edo"
         },
         {
           "type": "image",
@@ -2227,7 +2284,8 @@
             "sourceFrameSeconds": 18
           },
           "alt": "Stadtmodell im Museum",
-          "duration": 7.944444444444445
+          "duration": 7.944444444444445,
+          "ort": "jp-edo"
         },
         {
           "type": "image",
@@ -2244,7 +2302,8 @@
             "sourceFrameSeconds": 20
           },
           "alt": "Modell einer Brücke mit Booten",
-          "duration": 9.666666666666666
+          "duration": 9.666666666666666,
+          "ort": "jp-edo"
         },
         {
           "type": "image",
@@ -2261,7 +2320,8 @@
             "sourceFrameSeconds": 22
           },
           "alt": "Modell eines Unterrichtsraums",
-          "duration": 12.11111111111111
+          "duration": 12.11111111111111,
+          "ort": "jp-edo"
         },
         {
           "type": "image",
@@ -2278,7 +2338,8 @@
             "sourceFrameSeconds": 26
           },
           "alt": "Sitzende Statue in der Ausstellung",
-          "duration": 15.11111111111111
+          "duration": 15.11111111111111,
+          "ort": "jp-edo"
         }
       ]
     },
@@ -2311,7 +2372,8 @@
             "sourceFrameSeconds": 8
           },
           "alt": "Übersichtsplan der Tempelanlage Nanzen-ji",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2328,7 +2390,8 @@
             "sourceFrameSeconds": 10
           },
           "alt": "Das große Sanmon-Holztor mit Menschen unter dem Dach",
-          "duration": 6.722222222222222
+          "duration": 6.722222222222222,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2345,7 +2408,8 @@
             "sourceFrameSeconds": 12
           },
           "alt": "Blick aus einem Tempelraum in den Garten",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2362,7 +2426,8 @@
             "sourceFrameSeconds": 14
           },
           "alt": "Weg unter grünen Bäumen zum großen Tempeltor",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2379,7 +2444,8 @@
             "sourceFrameSeconds": 18
           },
           "alt": "Tempelgarten mit Moos, blühendem Baum und überdachtem Holzgang",
-          "duration": 14.944444444444445
+          "duration": 14.944444444444445,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2396,7 +2462,8 @@
             "sourceFrameSeconds": 22
           },
           "alt": "Geharkter Kiesgarten mit Felsen und Pflanzen",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2413,7 +2480,8 @@
             "sourceFrameSeconds": 26
           },
           "alt": "Moosbewachsenes Eingangstor von Hōnen-in zwischen Bäumen",
-          "duration": 7.222222222222222
+          "duration": 7.222222222222222,
+          "ort": "jp-philosophenweg"
         },
         {
           "type": "image",
@@ -2430,7 +2498,8 @@
             "sourceFrameSeconds": 28.5
           },
           "alt": "Kleine buddhistische Statue vor einem dunklen Stein im Garten",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-philosophenweg"
         },
         {
           "type": "image",
@@ -2447,7 +2516,8 @@
             "sourceFrameSeconds": 30
           },
           "alt": "Tempelgebäude neben einem Garten mit Steinlaterne",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-philosophenweg"
         },
         {
           "type": "video",
@@ -2462,7 +2532,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 32.8
-          }
+          },
+          "ort": "jp-philosophenweg"
         },
         {
           "type": "image",
@@ -2479,7 +2550,8 @@
             "sourceFrameSeconds": 34
           },
           "alt": "Große Kannon-Statue vor bewaldetem Hang",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2496,7 +2568,8 @@
             "sourceFrameSeconds": 36
           },
           "alt": "Goldener Pavillon hinter einem Baum",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-kinkaku"
         },
         {
           "type": "image",
@@ -2513,7 +2586,8 @@
             "sourceFrameSeconds": 38
           },
           "alt": "Goldener Pavillon am spiegelnden Teich",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-kinkaku"
         },
         {
           "type": "image",
@@ -2530,7 +2604,8 @@
             "sourceFrameSeconds": 39.25
           },
           "alt": "Trittsteine über den Kamo am Abend",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-kamo"
         },
         {
           "type": "video",
@@ -2545,7 +2620,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 40
-          }
+          },
+          "ort": "jp-kamo"
         },
         {
           "type": "video",
@@ -2560,7 +2636,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 41.5
-          }
+          },
+          "ort": "jp-nanzen"
         },
         {
           "type": "image",
@@ -2610,7 +2687,8 @@
             "sourceFrameSeconds": 4
           },
           "alt": "Belebte Treppengasse in Kyoto mit Menschen in traditioneller Kleidung",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2627,7 +2705,8 @@
             "sourceFrameSeconds": 10
           },
           "alt": "Beleuchtete Häuser am Fluss in Kyoto bei Nacht",
-          "duration": 17.944444444444443
+          "duration": 17.944444444444443,
+          "ort": "jp-kamo"
         },
         {
           "type": "image",
@@ -2644,7 +2723,8 @@
             "sourceFrameSeconds": 14
           },
           "alt": "Alexander vor dem roten Eingangstor des Kiyomizu-dera",
-          "duration": 9.222222222222221
+          "duration": 9.222222222222221,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2678,7 +2758,8 @@
             "sourceFrameSeconds": 18
           },
           "alt": "Steinerner Drache vor einem Tempelgebäude",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2695,7 +2776,8 @@
             "sourceFrameSeconds": 20
           },
           "alt": "Rote dreistöckige Pagode vor einem bewaldeten Hang",
-          "duration": 9.055555555555555
+          "duration": 9.055555555555555,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2712,7 +2794,8 @@
             "sourceFrameSeconds": 22
           },
           "alt": "Steinerne Kannon-Statue unter einem Schutzdach",
-          "duration": 6.666666666666667
+          "duration": 6.666666666666667,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2729,7 +2812,8 @@
             "sourceFrameSeconds": 26
           },
           "alt": "Tempelgebäude und die Haupthalle über bewaldetem Hang",
-          "duration": 14.944444444444445
+          "duration": 14.944444444444445,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2746,7 +2830,8 @@
             "sourceFrameSeconds": 30
           },
           "alt": "Hohe hölzerne Stützkonstruktion der Tempelbühne",
-          "duration": 11.944444444444445
+          "duration": 11.944444444444445,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2763,7 +2848,8 @@
             "sourceFrameSeconds": 34
           },
           "alt": "Bunte Daikokuten-Figur mit Hammer und goldenen Reissäcken",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2780,7 +2866,8 @@
             "sourceFrameSeconds": 38
           },
           "alt": "Goldene sitzende Buddhafigur im Tempel",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2797,7 +2884,8 @@
             "sourceFrameSeconds": 46
           },
           "alt": "Viele kleine steinerne Figuren, teilweise mit roten Lätzchen",
-          "duration": 11.722222222222221
+          "duration": 11.722222222222221,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2814,7 +2902,8 @@
             "sourceFrameSeconds": 54
           },
           "alt": "Brücke über einen Teich mit Menschen in traditioneller Kleidung",
-          "duration": 8.11111111111111
+          "duration": 8.11111111111111,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2831,7 +2920,8 @@
             "sourceFrameSeconds": 58
           },
           "alt": "Blaue Blüte mit einem Insekt zwischen grünen Blättern",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2848,7 +2938,8 @@
             "sourceFrameSeconds": 60
           },
           "alt": "Dicht stehende grüne Bambusstämme",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2865,7 +2956,8 @@
             "sourceFrameSeconds": 68
           },
           "alt": "Steinerne buddhistische Figur mit Schwert vor einem Flammenkranz",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "video",
@@ -2880,7 +2972,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260914-005557",
             "sourceFrameSeconds": 70
-          }
+          },
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2897,7 +2990,8 @@
             "sourceFrameSeconds": 74
           },
           "alt": "Warnschild vor wilden Affen am Tempelgelände",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2914,7 +3008,8 @@
             "sourceFrameSeconds": 76
           },
           "alt": "Warnschild vor Wildschweinen zwischen grünen Blättern",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2931,7 +3026,8 @@
             "sourceFrameSeconds": 78
           },
           "alt": "Blick durch ein rotes Tempeltor auf die Stadt",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2948,7 +3044,8 @@
             "sourceFrameSeconds": 80
           },
           "alt": "Alte bemalte Figur mit zornigem Gesicht und Flammenhaar",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2965,7 +3062,8 @@
             "sourceFrameSeconds": 84
           },
           "alt": "Blick vom Tempel auf eine belebte Straße mit Geschäften",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-higashiyama"
         },
         {
           "type": "image",
@@ -2982,7 +3080,8 @@
             "sourceFrameSeconds": 92
           },
           "alt": "Buddhistische Statue auf einem Sockel mit Manji-Symbol",
-          "duration": 7.333333333333333
+          "duration": 7.333333333333333,
+          "ort": "jp-maruyama"
         },
         {
           "type": "image",
@@ -2999,7 +3098,8 @@
             "sourceFrameSeconds": 102
           },
           "alt": "Großes rotes Torii mit Alexander darunter",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-maruyama"
         }
       ]
     },
@@ -3032,7 +3132,8 @@
             "sourceFrameSeconds": 4
           },
           "alt": "Blick über das dicht bebaute Tokio",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-tmg"
         },
         {
           "type": "video",
@@ -3047,7 +3148,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260911-082245",
             "sourceFrameSeconds": 12
-          }
+          },
+          "ort": "jp-tmg"
         },
         {
           "type": "image",
@@ -3064,7 +3166,8 @@
             "sourceFrameSeconds": 22
           },
           "alt": "Selfie vor der Skyline von Tokio",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-tmg"
         },
         {
           "type": "image",
@@ -3098,7 +3201,8 @@
             "sourceFrameSeconds": 28
           },
           "alt": "Bergbach zwischen bewaldeten Hängen",
-          "duration": 10.5
+          "duration": 10.5,
+          "ort": "jp-bandokoro"
         },
         {
           "type": "image",
@@ -3115,7 +3219,8 @@
             "sourceFrameSeconds": 32
           },
           "alt": "Bachlauf im grünen Wald",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-bandokoro"
         },
         {
           "type": "video",
@@ -3130,7 +3235,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260911-082245",
             "sourceFrameSeconds": 35
-          }
+          },
+          "ort": "jp-bandokoro"
         },
         {
           "type": "image",
@@ -3147,7 +3253,8 @@
             "sourceFrameSeconds": 38
           },
           "alt": "Selfie mit Sonnenbrille am Wasserfall",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-bandokoro"
         },
         {
           "type": "image",
@@ -3181,7 +3288,8 @@
             "sourceFrameSeconds": 46
           },
           "alt": "Bärenglocke an einem Baum am Wanderweg",
-          "duration": 6.888888888888889
+          "duration": 6.888888888888889,
+          "ort": "jp-ushidome"
         },
         {
           "type": "video",
@@ -3196,7 +3304,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260911-082245",
             "sourceFrameSeconds": 52
-          }
+          },
+          "ort": "jp-ushidome"
         },
         {
           "type": "image",
@@ -3213,7 +3322,8 @@
             "sourceFrameSeconds": 76
           },
           "alt": "Schmaler Wanderweg durch hohes Gras",
-          "duration": 11.61111111111111
+          "duration": 11.61111111111111,
+          "ort": "jp-ushidome"
         },
         {
           "type": "image",
@@ -3230,7 +3340,8 @@
             "sourceFrameSeconds": 80
           },
           "alt": "Nasse Holzstufen auf dem Wanderweg",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-ushidome"
         },
         {
           "type": "video",
@@ -3245,7 +3356,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260911-082245",
             "sourceFrameSeconds": 84
-          }
+          },
+          "ort": "jp-ushidome"
         },
         {
           "type": "video",
@@ -3260,7 +3372,8 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260911-082245",
             "sourceFrameSeconds": 96
-          }
+          },
+          "ort": "jp-zengoro"
         },
         {
           "type": "image",
@@ -3277,7 +3390,8 @@
             "sourceFrameSeconds": 100
           },
           "alt": "Wasserfall inmitten grüner Vegetation",
-          "duration": 7.944444444444445
+          "duration": 7.944444444444445,
+          "ort": "jp-zengoro"
         }
       ]
     },
@@ -3307,7 +3421,8 @@
             "sourceRecordingRef": "wa-c85394bdc3ed7aec",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-kabuki"
         },
         {
           "type": "image",
@@ -3378,7 +3493,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Detailliertes Schild mit zwölf Verboten in einem Park in Tokio",
-          "duration": 18
+          "duration": 18,
+          "ort": "jp-nakano"
         },
         {
           "type": "image",
@@ -3395,7 +3511,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Takeaway-Tüte in der Hand auf einer belebten Straße in Tokio",
-          "duration": 12.777777777777779
+          "duration": 12.777777777777779,
+          "ort": "jp-kabuki"
         },
         {
           "type": "image",
@@ -3412,7 +3529,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Grüne Fußgängerampel mit seitlichen Restzeit-Anzeigen",
-          "duration": 18
+          "duration": 18,
+          "ort": "jp-hibiya"
         },
         {
           "type": "image",
@@ -3429,7 +3547,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Bunter Geldwechselschalter mit niedlichem Maskottchen in Tokio",
-          "duration": 12.61111111111111
+          "duration": 12.61111111111111,
+          "ort": "jp-kabuki"
         },
         {
           "type": "image",
@@ -3477,7 +3596,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Großer Schriftzug teamLab Borderless am Ausgang der Ausstellung",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-borderless"
         },
         {
           "type": "video",
@@ -3492,7 +3612,8 @@
             "mediaMatchConfidence": null,
             "matchMethod": "confirmed-text-and-original"
           },
-          "alt": "Video mit farbigen Blumenprojektionen bei teamLab Borderless"
+          "alt": "Video mit farbigen Blumenprojektionen bei teamLab Borderless",
+          "ort": "jp-borderless"
         },
         {
           "type": "video",
@@ -3507,7 +3628,8 @@
             "mediaMatchConfidence": null,
             "matchMethod": "confirmed-text-and-original"
           },
-          "alt": "Video eines Spiegelraums mit vielen farbig leuchtenden Lichtpunkten"
+          "alt": "Video eines Spiegelraums mit vielen farbig leuchtenden Lichtpunkten",
+          "ort": "jp-borderless"
         },
         {
           "type": "image",
@@ -3523,7 +3645,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Selfie vor blau und violett leuchtenden Projektionen bei teamLab Borderless",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-borderless"
         },
         {
           "type": "image",
@@ -3539,7 +3662,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Viele bunte Blüten und Lichtpunkte in einer farbigen Projektion",
-          "duration": 7.611111111111111
+          "duration": 7.611111111111111,
+          "ort": "jp-borderless"
         },
         {
           "type": "image",
@@ -3555,7 +3679,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Raum voller schwebender, warm leuchtender Kugeln mit filigranen Mustern",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-borderless"
         },
         {
           "type": "image",
@@ -3571,7 +3696,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Wandtext: To have seen something, is to not have seen something else",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-borderless"
         },
         {
           "type": "image",
@@ -3587,7 +3713,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Wandtext: Everything exists in infinite continuity. And continuity itself is beautiful",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-borderless"
         },
         {
           "type": "video",
@@ -3602,7 +3729,8 @@
             "mediaMatchConfidence": null,
             "matchMethod": "confirmed-text-and-original"
           },
-          "alt": "Violett und blau beleuchteter Raum mit spiegelnden Flächen"
+          "alt": "Violett und blau beleuchteter Raum mit spiegelnden Flächen",
+          "ort": "jp-kabuki"
         },
         {
           "type": "image",
@@ -3618,7 +3746,8 @@
             "matchMethod": "confirmed-text-and-original"
           },
           "alt": "Greifautomat mit Pokémon-Plüschtieren, darunter Gengar, Pikachu und Nachtara",
-          "duration": 9.055555555555555
+          "duration": 9.055555555555555,
+          "ort": "jp-akiba"
         },
         {
           "type": "video",
@@ -3633,7 +3762,8 @@
             "mediaMatchConfidence": null,
             "matchMethod": "confirmed-text-and-original"
           },
-          "alt": "Greifautomat mit zahlreichen großen Gengar-Plüschtieren"
+          "alt": "Greifautomat mit zahlreichen großen Gengar-Plüschtieren",
+          "ort": "jp-kabuki"
         },
         {
           "type": "video",
@@ -3648,7 +3778,8 @@
             "mediaMatchConfidence": null,
             "matchMethod": "confirmed-text-and-original"
           },
-          "alt": "Blau beleuchteter Spielbereich mit Personen vor Lichtflächen"
+          "alt": "Blau beleuchteter Spielbereich mit Personen vor Lichtflächen",
+          "ort": "jp-kabuki"
         }
       ]
     },
@@ -3680,7 +3811,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Weite grüne Rasenfläche im Shinjuku Gyoen Park unter bewölktem Himmel",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-gyoen"
         },
         {
           "type": "image",
@@ -3697,7 +3829,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Dunkelrote, lungenförmige Blüten in einem Gewächshaus im Shinjuku Gyoen Park",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-gyoen"
         },
         {
           "type": "image",
@@ -3714,7 +3847,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Resident-Evil-Fanartikel mit roten, grünen, blauen und gelben Kräutern",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-shibuya"
         },
         {
           "type": "video",
@@ -3729,7 +3863,8 @@
             "sourceRecordingRef": "wa-9d4aaaca61b8fe5c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-gyoen"
         },
         {
           "type": "video",
@@ -3744,7 +3879,8 @@
             "sourceRecordingRef": "wa-9d4aaaca61b8fe5c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-gyoen"
         },
         {
           "type": "image",
@@ -3761,7 +3897,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Japanischer Garten im Shinjuku Gyoen Park mit einem schwachen Regenbogen über dem Teich",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-gyoen"
         },
         {
           "type": "image",
@@ -3778,7 +3915,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Eingang eines Pokémon Centers mit einer Wand voller Pokémon-Figuren",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-ikebukuro"
         },
         {
           "type": "image",
@@ -3795,7 +3933,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Große Totoro-Figur in einem Studio-Ghibli-Laden",
-          "duration": 10.722222222222221
+          "duration": 10.722222222222221,
+          "ort": "jp-ikebukuro"
         },
         {
           "type": "image",
@@ -3812,7 +3951,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Regale mit zahlreichen Pokémon-Plüschtieren",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-ikebukuro"
         },
         {
           "type": "video",
@@ -3827,7 +3967,8 @@
             "sourceRecordingRef": "wa-9d4aaaca61b8fe5c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-ikebukuro"
         }
       ]
     },
@@ -3859,7 +4000,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Lächelndes Selfie zwischen violett und bunt leuchtenden Kugeln bei teamLab Planets",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-planets"
         },
         {
           "type": "image",
@@ -3876,7 +4018,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Straßenszene in Akihabara mit GiGO-Spielhalle und zahlreichen japanischen Leuchtschildern",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-akiba"
         },
         {
           "type": "image",
@@ -3893,7 +4036,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Vitrine mit seltenen und hochpreisigen japanischen Pokémon-Karten in Akihabara",
-          "duration": 8.444444444444445
+          "duration": 8.444444444444445,
+          "ort": "jp-akiba"
         },
         {
           "type": "image",
@@ -3910,7 +4054,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Spielautomat mit Pokémon-Plüschtieren in Akihabara",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-akiba"
         },
         {
           "type": "image",
@@ -3927,7 +4072,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Digitale Waldlandschaft mit leuchtendem Wasserfall bei teamLab Planets",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-planets"
         },
         {
           "type": "image",
@@ -3944,7 +4090,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Speisekarte des Ramen-Restaurants bei teamLab Planets",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -3959,7 +4106,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-toyosu"
         },
         {
           "type": "video",
@@ -3974,7 +4122,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -3989,7 +4138,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -4004,7 +4154,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -4019,7 +4170,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -4034,7 +4186,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -4049,7 +4202,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "video",
@@ -4064,7 +4218,8 @@
             "sourceRecordingRef": "wa-37f3ef242698ac3c",
             "sourceFrameSeconds": 0,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-planets"
         },
         {
           "type": "image",
@@ -4081,7 +4236,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Schale mit japanischem Miso-Ramen, gegrilltem Gemüse und Pilzen",
-          "duration": 17.5
+          "duration": 17.5,
+          "ort": "jp-toyosu"
         }
       ]
     },
@@ -4113,7 +4269,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Grüner Park mit breitem Wasserfall in Shinjuku",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-tmg"
         },
         {
           "type": "image",
@@ -4130,7 +4287,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Hochhaus der Tokioter Stadtverwaltung in Shinjuku",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-tmg"
         },
         {
           "type": "video",
@@ -4145,7 +4303,8 @@
             "sourceRecordingRef": "wa-a414c9430e715940",
             "sourceFrameSeconds": 10,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-meiji"
         },
         {
           "type": "image",
@@ -4162,7 +4321,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Torii und Gebäude eines japanischen Schreins unter großen Bäumen",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-meiji"
         },
         {
           "type": "image",
@@ -4179,7 +4339,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Gestapelte und beschriftete Sake-Fässer am Meiji-Schrein",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-meiji"
         },
         {
           "type": "image",
@@ -4196,7 +4357,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Französische Weinfässer gegenüber den Sake-Fässern am Meiji-Schrein",
-          "duration": 6.722222222222222
+          "duration": 6.722222222222222,
+          "ort": "jp-meiji"
         },
         {
           "type": "video",
@@ -4211,7 +4373,8 @@
             "sourceRecordingRef": "wa-a414c9430e715940",
             "sourceFrameSeconds": 5,
             "matchMethod": "manual-review-after-local-search"
-          }
+          },
+          "ort": "jp-shibuya"
         },
         {
           "type": "image",
@@ -4228,7 +4391,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Mario-Figur und Nintendo-Merchandise in einem Geschäft in Japan",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-shibuya"
         },
         {
           "type": "image",
@@ -4245,7 +4409,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Regale mit bunten Pokémon-Plüschtieren in einem japanischen Geschäft",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-shibuya"
         },
         {
           "type": "image",
@@ -4262,7 +4427,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Regale voller Figuren und Plüschtiere in einem japanischen Geschäft",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-shibuya"
         },
         {
           "type": "image",
@@ -4279,7 +4445,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Selfie im roten T-Shirt am ersten Tag in Japan",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-meiji"
         },
         {
           "type": "image",
@@ -4296,7 +4463,8 @@
             "matchMethod": "manual-review-after-local-search"
           },
           "alt": "Belebte, hell beschilderte Straße in Shibuya am Abend",
-          "duration": 6
+          "duration": 6,
+          "ort": "jp-shibuya"
         }
       ]
     },
@@ -4935,5 +5103,325 @@
         }
       ]
     }
-  ]
+  ],
+  "karten": [
+    {
+      "id": "japan-2026",
+      "titel": "Japan 2026",
+      "orte": [
+        {
+          "id": "jp-tmg",
+          "name": "Tokioter Rathaus (Aussichtsetage)",
+          "lat": 35.68949,
+          "lon": 139.6917
+        },
+        {
+          "id": "jp-nakano",
+          "name": "Nakano",
+          "lat": 35.70924,
+          "lon": 139.66568
+        },
+        {
+          "id": "jp-meiji",
+          "name": "Meiji-Jingū",
+          "lat": 35.67484,
+          "lon": 139.69962
+        },
+        {
+          "id": "jp-shibuya",
+          "name": "Shibuya",
+          "lat": 35.65949,
+          "lon": 139.70049
+        },
+        {
+          "id": "jp-unterkunft-shinjuku",
+          "name": "Unterkunft",
+          "lat": 35.693,
+          "lon": 139.701,
+          "unterkunft": true
+        },
+        {
+          "id": "jp-kabuki",
+          "name": "Shinjuku / Kabukichō",
+          "lat": 35.69454,
+          "lon": 139.70271
+        },
+        {
+          "id": "jp-akiba",
+          "name": "Akihabara",
+          "lat": 35.69889,
+          "lon": 139.77404
+        },
+        {
+          "id": "jp-toyosu",
+          "name": "Toyosu",
+          "lat": 35.64567,
+          "lon": 139.78138
+        },
+        {
+          "id": "jp-planets",
+          "name": "teamLab Planets",
+          "lat": 35.64938,
+          "lon": 139.78972
+        },
+        {
+          "id": "jp-gyoen",
+          "name": "Shinjuku Gyoen",
+          "lat": 35.68507,
+          "lon": 139.70954
+        },
+        {
+          "id": "jp-ikebukuro",
+          "name": "Pokémon Center Mega Tokyo (Ikebukuro)",
+          "lat": 35.72884,
+          "lon": 139.71954
+        },
+        {
+          "id": "jp-hibiya",
+          "name": "Hibiya-Park",
+          "lat": 35.67404,
+          "lon": 139.75632
+        },
+        {
+          "id": "jp-borderless",
+          "name": "teamLab Borderless",
+          "lat": 35.66147,
+          "lon": 139.74082
+        },
+        {
+          "id": "jp-unterkunft-alpen",
+          "name": "Unterkunft",
+          "lat": 36.1261,
+          "lon": 137.6579,
+          "unterkunft": true
+        },
+        {
+          "id": "jp-bandokoro",
+          "name": "Bandokoro-Wasserfall",
+          "lat": 36.12751,
+          "lon": 137.65843
+        },
+        {
+          "id": "jp-zengoro",
+          "name": "Zengoro-Wasserfall",
+          "lat": 36.11815,
+          "lon": 137.61749
+        },
+        {
+          "id": "jp-ushidome",
+          "name": "Norikura-Hochebene (Moore und Teiche)",
+          "lat": 36.11396,
+          "lon": 137.61471
+        },
+        {
+          "id": "jp-unterkunft-kyoto",
+          "name": "Unterkunft",
+          "lat": 35.009,
+          "lon": 135.752,
+          "unterkunft": true
+        },
+        {
+          "id": "jp-kamo",
+          "name": "Kamo-Fluss / Pontochō",
+          "lat": 35.00424,
+          "lon": 135.77121
+        },
+        {
+          "id": "jp-higashiyama",
+          "name": "Kiyomizu-dera und Kōdai-ji",
+          "lat": 34.997,
+          "lon": 135.7825
+        },
+        {
+          "id": "jp-maruyama",
+          "name": "Maruyama-Park / Yasaka",
+          "lat": 35.00376,
+          "lon": 135.78147
+        },
+        {
+          "id": "jp-nanzen",
+          "name": "Nanzen-ji",
+          "lat": 35.01152,
+          "lon": 135.79272
+        },
+        {
+          "id": "jp-philosophenweg",
+          "name": "Philosophenweg",
+          "lat": 35.01886,
+          "lon": 135.79447
+        },
+        {
+          "id": "jp-kinkaku",
+          "name": "Kinkaku-ji (Goldener Pavillon)",
+          "lat": 35.03952,
+          "lon": 135.72953
+        },
+        {
+          "id": "jp-biovortex",
+          "name": "teamLab Biovortex Kyoto",
+          "lat": 34.98362,
+          "lon": 135.76491
+        },
+        {
+          "id": "jp-unterkunft-kamata",
+          "name": "Unterkunft",
+          "lat": 35.568,
+          "lon": 139.726,
+          "unterkunft": true
+        },
+        {
+          "id": "jp-edo",
+          "name": "Edo-Tokyo-Museum",
+          "lat": 35.69644,
+          "lon": 139.79607
+        }
+      ]
+    },
+    {
+      "id": "la-palma-2026",
+      "titel": "La Palma 2026",
+      "orte": [
+        {
+          "id": "lp-unterkunft-1",
+          "name": "Unterkunft",
+          "lat": 28.66,
+          "lon": -17.9165,
+          "unterkunft": true
+        },
+        {
+          "id": "lp-angustias",
+          "name": "Barranco de las Angustias",
+          "lat": 28.687,
+          "lon": -17.899,
+          "ungefaehr": true
+        },
+        {
+          "id": "lp-cascada",
+          "name": "Cascada de Colores",
+          "lat": 28.70986,
+          "lon": -17.8768
+        },
+        {
+          "id": "lp-san-antonio",
+          "name": "Volcán de San Antonio",
+          "lat": 28.48277,
+          "lon": -17.84839
+        },
+        {
+          "id": "lp-vulkanweg",
+          "name": "Vulkanweg Richtung Teneguía",
+          "lat": 28.47,
+          "lon": -17.845,
+          "ungefaehr": true
+        },
+        {
+          "id": "lp-salinas",
+          "name": "Salinas de Fuencaliente",
+          "lat": 28.45415,
+          "lon": -17.84105
+        },
+        {
+          "id": "lp-time",
+          "name": "Mirador del Time",
+          "lat": 28.6928,
+          "lon": -17.9242,
+          "ungefaehr": true
+        },
+        {
+          "id": "lp-roque",
+          "name": "Roque de los Muchachos",
+          "lat": 28.75422,
+          "lon": -17.88488
+        },
+        {
+          "id": "lp-los-llanos",
+          "name": "Los Llanos de Aridane",
+          "lat": 28.65922,
+          "lon": -17.91519
+        },
+        {
+          "id": "lp-cumbrecita",
+          "name": "Mirador de La Cumbrecita",
+          "lat": 28.69787,
+          "lon": -17.85657
+        },
+        {
+          "id": "lp-bejenado",
+          "name": "Pico Bejenado",
+          "lat": 28.6925,
+          "lon": -17.87687
+        },
+        {
+          "id": "lp-unterkunft-2",
+          "name": "Unterkunft",
+          "lat": 28.64887,
+          "lon": -17.75888,
+          "unterkunft": true
+        },
+        {
+          "id": "lp-las-nieves",
+          "name": "Real Santuario de Las Nieves",
+          "lat": 28.69411,
+          "lon": -17.78309
+        },
+        {
+          "id": "lp-galga",
+          "name": "Cubo de la Galga",
+          "lat": 28.75617,
+          "lon": -17.78169
+        },
+        {
+          "id": "lp-nogales",
+          "name": "Playa de Nogales",
+          "lat": 28.75997,
+          "lon": -17.74051
+        }
+      ]
+    }
+  ],
+  "reiseuebersicht": {
+    "start": {
+      "name": "Deutschland",
+      "lat": 51.1634,
+      "lon": 10.4477
+    },
+    "frueher": [
+      {
+        "id": "athen-2016",
+        "name": "Athen",
+        "jahr": 2016,
+        "lat": 37.9838,
+        "lon": 23.7275
+      },
+      {
+        "id": "australien-2015",
+        "name": "Australien",
+        "jahr": 2015,
+        "lat": -25.2744,
+        "lon": 133.7751,
+        "land": true
+      },
+      {
+        "id": "lyon-2015",
+        "name": "Lyon",
+        "jahr": 2015,
+        "lat": 45.764,
+        "lon": 4.8357
+      },
+      {
+        "id": "prag-2015",
+        "name": "Prag",
+        "jahr": 2015,
+        "lat": 50.0755,
+        "lon": 14.4378
+      },
+      {
+        "id": "paris-2014",
+        "name": "Paris",
+        "jahr": 2014,
+        "lat": 48.8566,
+        "lon": 2.3522
+      }
+    ]
+  }
 }

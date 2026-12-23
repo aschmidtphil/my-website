@@ -145,7 +145,24 @@
       ids.add(s.id);
       s.items.forEach(i=>{if(!['image','video'].includes(i.type)||!localPath(i.src)|| (i.duration!==undefined&&(!Number.isFinite(i.duration)||i.duration<=0))||(i.externalUrl!==undefined&&!safeExternalUrl(i.externalUrl))||(i.externalOnly!==undefined&&(typeof i.externalOnly!=='boolean'||!i.externalUrl)))throw Error('Ungültiges Medienelement');});
     });
-    data.statuses.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));return data;
+    data.statuses.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+    // Reisekarten sind optional: Fehlerhafte Kartendaten blenden nur die Karte aus, nie das Archiv.
+    try{
+      if(data.karten!==undefined){
+        if(!Array.isArray(data.karten))throw Error('karten ist keine Liste');
+        const orte=new Set();
+        data.karten.forEach(k=>{
+          if(!k.id||!k.titel||!Array.isArray(k.orte)||!k.orte.length)throw Error('Ungültige Karte');
+          k.orte.forEach(o=>{if(!o.id||orte.has(o.id)||typeof o.name!=='string'||!o.name||!Number.isFinite(o.lat)||!Number.isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw Error('Ungültiger Kartenort');orte.add(o.id);});
+        });
+        data.statuses.forEach(s=>s.items.forEach(i=>{if(i.ort!==undefined&&!orte.has(i.ort))throw Error('Unbekannter Ort '+i.ort);}));
+      }
+      if(data.reiseuebersicht!==undefined){
+        const u=data.reiseuebersicht,ok=p=>p&&typeof p.name==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;
+        if(!data.karten||!ok(u.start)||(u.frueher!==undefined&&(!Array.isArray(u.frueher)||!u.frueher.every(f=>ok(f)&&Number.isInteger(f.jahr)))))throw Error('Ungültige Reiseübersicht');
+      }
+    }catch(e){console.warn('Momente-Karte:',e.message);delete data.karten;delete data.reiseuebersicht;}
+    return data;
   }
   async function renderNature(){
     const grid=document.getElementById('momente-grid');if(!grid)return;
@@ -177,10 +194,11 @@
         body.append(el('strong','',s.title),el('small','',date(s.publishedAt)+' · '+s.items.length+' Elemente'));
         if(s.description)body.append(el('span','',s.description));card.append(img,body);card.onclick=()=>open(index,card);grid.append(card);
       });
+      karteEinrichten();
     }catch(e){message.textContent='Das Archiv konnte nicht geladen werden. Bitte daten/momente.json prüfen und die Datenspiegel mit scripts/spiegel-synchronisieren.py aktualisieren.';console.warn('Momente:',e.message);}
   }
-  function open(index,card){
-    if(dialog)close();opener=card;statusIndex=index;itemIndex=0;paused=reduced.matches;
+  function open(index,card,startItem=0){
+    if(dialog)close();opener=card;statusIndex=index;itemIndex=startItem;paused=reduced.matches;
     dialog=el('dialog','momente-viewer');dialog.setAttribute('aria-label','Momente – Status-Viewer');
     dialog.innerHTML='<div class="momente-shell"><div class="momente-progress" aria-hidden="true"></div><div class="momente-toolbar"><div class="momente-heading" aria-live="polite"></div><button type="button" data-action="close" title="Viewer schließen" aria-label="Viewer schließen">✕</button></div><div class="momente-stage"><button type="button" class="momente-arrow momente-prev" data-action="prev" aria-label="Vorheriges Element">‹</button><button type="button" class="momente-arrow momente-next" data-action="next" aria-label="Nächstes Element">›</button></div><div class="momente-caption" tabindex="0" aria-label="Bildunterschrift"></div><div id="momente-controls" role="group" aria-label="Medienwiedergabe"><button type="button" data-action="pause"></button><button type="button" data-action="sound"></button><button type="button" id="music-quick" data-music="quick">▶</button><button type="button" id="music-toggle" data-music="toggle" aria-controls="momente-music" aria-expanded="false" aria-label="Musikplayer öffnen" title="Musikplayer öffnen">♪</button></div><div class="momente-meta"></div><div class="momente-help">Links / rechts: wechseln · Leertaste: Pause · Escape: schließen</div></div>';
     // Bild und Text bilden gemeinsam den Lesebereich; der Text verdeckt keine Medien.
@@ -272,5 +290,240 @@
   window.addEventListener('hashchange',()=>{if(location.hash.split('/')[0]!=='#nature'){musicWanted=false;close();disableMusic();}});
   window.addEventListener('pagehide',()=>{musicWanted=false;close();disableMusic();});
   window.stopMomente=()=>{musicWanted=false;close();disableMusic();};
+  // ── Reisekarte (seit 23.12.2026) ──────────────────────────────────────────
+  // Daten: archive.karten[] (Ortsname + Koordinate der Sehenswürdigkeit, Reihenfolge = erster Besuch)
+  // und je Folie das Feld "ort". Keine Aufnahmezeiten, keine Kamera-GPS-Werte, keine Dateinamen.
+  // Leaflet und die OSM-Kacheln werden erst beim Umschalten auf „Karte“ geladen.
+  let karte=null,karteEbene=null,karteReise=null,karteOrt=null,karteReiseAktiv=null,pinEbene=null;
+  const BUENDEL_PX=34;   // Punkte, die näher als so viele Pixel liegen, werden zu einem Bündel
+  function karteEinrichten(){
+    const schalter=document.getElementById('momente-ansicht'),bereich=document.getElementById('momente-karte');
+    if(!schalter||!bereich)return;
+    if(karte&&!karte.getContainer().isConnected){karte.remove();karte=null;karteEbene=null;}
+    const reisen=archive.karten||[];
+    schalter.hidden=!reisen.length;if(!reisen.length)return;
+    const uebersicht=Boolean(archive.reiseuebersicht);
+    // Voreinstellung: Übersicht „Alle Reisen“, sonst die neueste Reise.
+    if(!(karteReise==='alle'&&uebersicht)&&!reisen.some(r=>r.id===karteReise))karteReise=uebersicht?'alle':reisen[reisen.length-1].id;
+    karteOrt=null;
+    schalter.querySelectorAll('[data-ansicht]').forEach(b=>b.onclick=()=>ansichtWechseln(b.dataset.ansicht));
+    const wahl=document.getElementById('momente-reisen');wahl.replaceChildren();
+    if(uebersicht){const b=el('button','','🌍 Alle Reisen');b.type='button';b.dataset.reise='alle';
+      b.onclick=()=>{karteReise='alle';karteOrt=null;karteZeichnen(true);};wahl.append(b);}
+    [...reisen].reverse().forEach(r=>{
+      const b=el('button','',r.titel);b.type='button';b.dataset.reise=r.id;
+      b.onclick=()=>{karteReise=r.id;karteOrt=null;karteZeichnen(true);};wahl.append(b);
+    });
+    ansichtWechseln('status');
+  }
+  function ansichtWechseln(ansicht){
+    const istKarte=ansicht==='karte';
+    document.querySelectorAll('#momente-ansicht [data-ansicht]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ansicht===ansicht)));
+    document.getElementById('momente-grid').hidden=istKarte;
+    document.getElementById('momente-state').hidden=istKarte;
+    document.getElementById('momente-karte').hidden=!istKarte;
+    if(istKarte)karteZeichnen(true);
+  }
+  // Alle Folien eines Ortes, chronologisch nach Status (älteste zuerst) gruppiert.
+  function folienAm(ortId){
+    const gruppen=[];
+    archive.statuses.forEach((s,statusNr)=>{
+      const folien=[];s.items.forEach((i,n)=>{if(i.ort===ortId)folien.push(n);});
+      if(folien.length)gruppen.push({status:s,statusNr,folien});
+    });
+    return gruppen.reverse();
+  }
+  function karteZeichnen(neuAusrichten){
+    const flaeche=document.getElementById('momente-karte-flaeche');if(!flaeche)return;
+    const alle=karteReise==='alle'&&archive.reiseuebersicht;
+    const reise=(archive.karten||[]).find(r=>r.id===karteReise);if(!reise&&!alle)return;
+    document.querySelectorAll('#momente-reisen [data-reise]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reise===karteReise)));
+    if(alle)uebersichtPanel();else panelZeichnen(reise);
+    if(typeof L==='undefined'){
+      if(typeof window.ladeKartenRessourcen!=='function'){flaeche.textContent='Kartenbibliothek nicht verfügbar.';return;}
+      flaeche.textContent='Karte wird geladen …';
+      window.ladeKartenRessourcen().then(()=>{if(flaeche.isConnected){flaeche.textContent='';karteZeichnen(true);}})
+        .catch(()=>{flaeche.textContent='Die Karte konnte nicht geladen werden.';});
+      return;
+    }
+    if(!karte){
+      karte=L.map(flaeche,{scrollWheelZoom:false,zoomSnap:.5});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,updateWhenIdle:true,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}).addTo(karte);
+      // Mausrad erst nach einem Klick in die Karte, damit die Seite beim Scrollen nicht hängen bleibt.
+      karte.on('click',()=>karte.scrollWheelZoom.enable());
+      karte.on('mouseout',()=>karte.scrollWheelZoom.disable());
+      // Bündelung hängt vom Maßstab ab und wird nach jedem Zoom neu berechnet.
+      karte.on('zoomend',pinsZeichnen);
+    }
+    // Übersicht: auf schmalen Bildschirmen niedrigere Karte (Welt ist breiter als hoch), siehe css/momente.css.
+    document.getElementById('momente-karte').classList.toggle('ist-uebersicht',Boolean(alle));
+    karte.invalidateSize();
+    if(karteEbene)karteEbene.remove();
+    if(alle){uebersichtZeichnen(neuAusrichten);return;}
+    const punkte=reise.orte.map(o=>[o.lat,o.lon]);
+    karteReiseAktiv=reise;
+    // Erst den Ausschnitt setzen, dann zeichnen: Linie und Bündelung rechnen in Bildschirmpixeln.
+    if(neuAusrichten||!karte._loaded)karte.fitBounds(L.latLngBounds(punkte),{padding:[28,28],maxZoom:14,animate:false});
+    karteEbene=L.layerGroup().addTo(karte);
+    // Durchgezogen mit weißem Rand: OSM zeichnet Fährlinien selbst blau gestrichelt, das wäre verwechselbar.
+    L.polyline(punkte,{className:'momente-route-rand',weight:5,interactive:false}).addTo(karteEbene);
+    L.polyline(punkte,{className:'momente-route',weight:2.5,interactive:false}).addTo(karteEbene);
+    pinsZeichnen();
+  }
+  // ── Übersicht „Alle Reisen“ ──
+  // Fluglinien starten bei „Deutschland“ (geografische Mitte), nie an einem Flughafen.
+  // Frühere Reisen: nur Ort und Jahr, ohne Bilder und ohne Anreiselinie (Verkehrsmittel unbekannt).
+  function reiseMitte(r){const o=r.orte.filter(x=>!x.unterkunft);return [o.reduce((s,x)=>s+x.lat,0)/o.length,o.reduce((s,x)=>s+x.lon,0)/o.length];}
+  // Flacher Bogen (quadratische Bézierkurve), nach Norden gewölbt; Rückgabe: Stützpunkte.
+  function bogen(a,b){
+    const dx=b[1]-a[1],dy=b[0]-a[0],len=Math.hypot(dx,dy)||1;let nx=-dy/len,ny=dx/len;if(ny<0){nx=-nx;ny=-ny;}
+    const c=[(a[0]+b[0])/2+ny*len*.18,(a[1]+b[1])/2+nx*len*.18],pts=[];
+    for(let i=0;i<=32;i++){const s=i/32,u=1-s;pts.push([u*u*a[0]+2*u*s*c[0]+s*s*b[0],u*u*a[1]+2*u*s*c[1]+s*s*b[1]]);}
+    return pts;
+  }
+  function beschriftung(cls,text){return L.divIcon({className:'momente-etikett '+cls,html:'<span>'+escapeText(text)+'</span>',iconSize:[0,0]});}
+  function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function reiseOeffnen(id){karteReise=id;karteOrt=null;karteZeichnen(true);const b=document.querySelector('#momente-reisen [data-reise="'+id+'"]');if(b)b.focus({preventScroll:true});}
+  function uebersichtZeichnen(neuAusrichten){
+    karteReiseAktiv=null;if(pinEbene){pinEbene.remove();pinEbene=null;}
+    const u=archive.reiseuebersicht,reisen=archive.karten||[],start=[u.start.lat,u.start.lon],frueher=u.frueher||[];
+    const alle=[start,...reisen.map(reiseMitte),...frueher.map(f=>[f.lat,f.lon])];
+    if(neuAusrichten||!karte._loaded){
+      // Seitlicher Rand für die Reise-Etiketten; auf schmalen Bildschirmen kleiner, sonst schrumpft die Welt.
+      const rand=Math.min(80,Math.round(karte.getSize().x*.08));
+      karte.fitBounds(L.latLngBounds(alle),{paddingTopLeft:[rand,40],paddingBottomRight:[rand,20],maxZoom:5,animate:false});}
+    karteEbene=L.layerGroup().addTo(karte);
+    frueher.forEach(f=>{
+      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(f.name+' · '+f.jahr,{direction:'top',offset:[0,-6]})
+        .on('click',e=>e.target.openTooltip()).addTo(karteEbene);
+    });
+    reisen.forEach(r=>{
+      const ziel=reiseMitte(r),pts=bogen(start,ziel);
+      L.polyline(pts,{className:'momente-flug',weight:2,dashArray:'6 8',interactive:false}).addTo(karteEbene);
+      // Flugzeug in Bogenmitte, in Flugrichtung gedreht (Bildschirmwinkel aus Nachbarpunkten).
+      const p1=karte.latLngToLayerPoint(pts[15]),p2=karte.latLngToLayerPoint(pts[17]),w=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
+      L.marker(pts[16],{icon:L.divIcon({className:'momente-flugzeug',html:'<span style="transform:rotate('+w.toFixed(0)+'deg)">✈\uFE0E</span>',iconSize:[22,22]}),interactive:false,keyboard:false}).addTo(karteEbene);
+      const m=L.marker(ziel,{icon:beschriftung('momente-etikett-reise',r.titel),title:r.titel+' – Karte öffnen',alt:r.titel,zIndexOffset:500,riseOnHover:true});
+      m.on('click',()=>reiseOeffnen(r.id));m.addTo(karteEbene);
+    });
+    L.marker(start,{icon:beschriftung('momente-etikett-start',u.start.name),interactive:false,keyboard:false}).addTo(karteEbene);
+  }
+  function uebersichtPanel(){
+    const panel=document.getElementById('momente-karte-panel'),u=archive.reiseuebersicht;panel.replaceChildren();
+    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Gestrichelt: Flüge ab Deutschland (ohne Abflugort). Reise wählen, um Orte und Bilder zu sehen.'));
+    panel.append(el('h4','','Mit Bildern aus den Status'));
+    const liste=el('ul','momente-karte-liste');
+    [...(archive.karten||[])].reverse().forEach(r=>{
+      const li=el('li'),b=el('button');b.type='button';
+      const orte=r.orte.filter(o=>!o.unterkunft),bilder=orte.reduce((n,o)=>n+folienAm(o.id).reduce((m,g)=>m+g.folien.length,0),0);
+      b.append(el('span','momente-karte-nr momente-karte-haus','✈'),el('span','',r.titel),el('small','',orte.length+' Orte · '+bilder+' Bilder'));
+      b.onclick=()=>reiseOeffnen(r.id);li.append(b);liste.append(li);
+    });
+    panel.append(liste);
+    const frueher=[...(u.frueher||[])].sort((a,b)=>b.jahr-a.jahr||a.name.localeCompare(b.name,'de'));
+    if(!frueher.length)return;
+    panel.append(el('h4','','Frühere Reisen'),el('p','momente-karte-tipp','Nur Ort und Jahr, ohne Bilder.'));
+    const fl=el('ul','momente-karte-liste');
+    frueher.forEach(f=>{
+      const li=el('li'),b=el('button');b.type='button';
+      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name),el('small','',String(f.jahr)));
+      b.onclick=()=>{if(!karte)return;karte.setView([f.lat,f.lon],f.land?4:10);
+        karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});};
+      li.append(b);fl.append(li);
+    });
+    panel.append(fl);
+  }
+  // Punkte zeichnen; nahe beieinander liegende werden gebündelt (Zahl = Anzahl Orte, Klick zoomt hinein).
+  function pinsZeichnen(){
+    if(!karte||!karteReiseAktiv)return;
+    if(pinEbene)pinEbene.remove();
+    pinEbene=L.layerGroup().addTo(karte);
+    const nummern={};let nummer=0;karteReiseAktiv.orte.forEach(o=>{if(!o.unterkunft)nummern[o.id]=++nummer;});
+    const buendel=[];
+    // Unterkünfte werden nie gebündelt; sie liegen ohnehin unter den Ortspunkten (zIndexOffset).
+    karteReiseAktiv.orte.forEach(o=>{
+      const p=karte.latLngToLayerPoint([o.lat,o.lon]);
+      const b=!o.unterkunft&&buendel.find(x=>!x.orte[0].unterkunft&&x.p.distanceTo(p)<BUENDEL_PX);
+      if(b){b.orte.push(o);b.p=b.p.multiplyBy(b.orte.length-1).add(p).divideBy(b.orte.length);}else buendel.push({p,orte:[o]});
+    });
+    buendel.forEach(b=>{
+      if(b.orte.length===1){
+        const o=b.orte[0],nr=nummern[o.id];
+        const icon=L.divIcon({className:'momente-pin'+(o.unterkunft?' momente-pin-haus':'')+(o.ungefaehr?' momente-pin-ungefaehr':'')+(o.id===karteOrt?' aktiv':''),
+          html:o.unterkunft?'🏠':String(nr),iconSize:o.unterkunft?[26,26]:[30,30]});
+        const m=L.marker([o.lat,o.lon],{icon,title:o.unterkunft?'Unterkunft':nr+'. '+o.name,alt:o.name,zIndexOffset:o.unterkunft?-100:0,riseOnHover:true});
+        m.on('click',()=>ortWaehlen(o.id,false));m.addTo(pinEbene);return;
+      }
+      const orte=b.orte.filter(o=>!o.unterkunft),aktiv=b.orte.some(o=>o.id===karteOrt);
+      const icon=L.divIcon({className:'momente-pin momente-pin-buendel'+(aktiv?' aktiv':''),html:(orte.length||b.orte.length)+' Orte',iconSize:[64,28]});
+      const titel=(orte.length?orte.map(o=>nummern[o.id]+'. '+o.name).join(', '):'Unterkünfte')+' – heranzoomen';
+      const mitte=karte.layerPointToLatLng(b.p);
+      const m=L.marker(mitte,{icon,title:titel,alt:titel,zIndexOffset:500});
+      m.on('click',()=>karte.fitBounds(L.latLngBounds(b.orte.map(o=>[o.lat,o.lon])),{padding:[60,60],maxZoom:Math.max(karte.getZoom()+2,15)}));
+      m.addTo(pinEbene);
+    });
+  }
+  function ortWaehlen(ortId,zoomen=true){
+    karteOrt=ortId;karteZeichnen(false);
+    const reise=archive.karten.find(r=>r.id===karteReise),o=reise&&reise.orte.find(x=>x.id===ortId);
+    // Aus der Liste gewählt: auf den Ort zoomen, damit er nicht in einem Bündel verschwindet.
+    if(o&&karte){if(zoomen)karte.setView([o.lat,o.lon],Math.max(karte.getZoom(),14));else if(!karte.getBounds().contains([o.lat,o.lon]))karte.panTo([o.lat,o.lon]);}
+    const panel=document.getElementById('momente-karte-panel');
+    const ziel=panel.querySelector('.momente-karte-folien button')||panel.querySelector('button');if(ziel)ziel.focus({preventScroll:true});
+  }
+  // Video-Vorschaubilder: je Video ein Standbild ins Canvas kopieren und das Video sofort freigeben.
+  // Sonst hält Chrome pro Video eine Verbindung offen (max. 6 je Server) und weitere Vorschaubilder warten.
+  const standbildWarte=[];let standbildAktiv=0;
+  function standbildAnfordern(canvas,src){standbildWarte.push({canvas,src});setTimeout(standbildWeiter);}   // erst nach dem Einhängen ins Panel
+  function standbildWeiter(){
+    while(standbildAktiv<3&&standbildWarte.length){
+      const {canvas,src}=standbildWarte.shift();if(!canvas.isConnected)continue;
+      standbildAktiv++;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+      let fertig=false;
+      const ende=()=>{if(fertig)return;fertig=true;clearTimeout(uhr);v.removeAttribute('src');v.load();standbildAktiv--;standbildWeiter();};
+      const uhr=setTimeout(ende,15000);
+      v.onseeked=()=>{try{const s=Math.min(v.videoWidth,v.videoHeight),c=canvas.getContext('2d');
+        c.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,canvas.width,canvas.height);}catch(e){}ende();};
+      v.onloadedmetadata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2);};
+      v.onerror=ende;v.src=src;
+    }
+  }
+  function panelZeichnen(reise){
+    const panel=document.getElementById('momente-karte-panel');panel.replaceChildren();
+    const o=karteOrt&&reise.orte.find(x=>x.id===karteOrt);
+    if(!o){
+      // Ohne Auswahl: Ortsliste in Reihenfolge – zugleich die Tastatur-Alternative zu den Punkten.
+      panel.append(el('h3','',reise.titel),el('p','momente-karte-tipp','Punkt oder Ort wählen, um die Bilder dazu zu sehen.'));
+      const liste=el('ol','momente-karte-liste');let nummer=0;
+      reise.orte.forEach(x=>{
+        const li=el('li'),b=el('button');b.type='button';
+        const anzahl=folienAm(x.id).reduce((n,g)=>n+g.folien.length,0);
+        b.append(el('span','momente-karte-nr'+(x.unterkunft?' momente-karte-haus':''),x.unterkunft?'🏠':String(++nummer)),el('span','',x.unterkunft?'Unterkunft':x.name));
+        if(!x.unterkunft)b.append(el('small','',anzahl===1?'1 Bild':anzahl+' Bilder'));
+        b.onclick=()=>ortWaehlen(x.id);li.append(b);liste.append(li);
+      });
+      panel.append(liste);return;
+    }
+    const zurueck=el('button','momente-karte-zurueck','← Alle Orte');zurueck.type='button';
+    zurueck.onclick=()=>{const alt=karteOrt;karteOrt=null;karteZeichnen(false);const b=[...document.querySelectorAll('.momente-karte-liste button')].find((_,n)=>reise.orte[n].id===alt);if(b)b.focus({preventScroll:true});};
+    panel.append(zurueck,el('h3','',o.unterkunft?'🏠 Unterkunft':o.name));
+    if(o.ungefaehr)panel.append(el('p','momente-karte-tipp','Lage ungefähr – der Punkt ist geschätzt.'));
+    if(o.unterkunft)return;   // Unterkünfte: nur Überschrift, keine Bilder
+    folienAm(o.id).forEach(g=>{
+      const kopf=el('h4','',g.status.title.replace(/\s*·\s*\d{1,2}\.\s+\S+\s+\d{4}$/,''));kopf.append(el('small','',date(g.status.publishedAt)));
+      const reihe=el('div','momente-karte-folien');
+      g.folien.forEach(n=>{
+        const i=g.status.items[n],b=el('button');b.type='button';
+        b.setAttribute('aria-label',g.status.title+', Bild '+(n+1)+' von '+g.status.items.length+(i.alt?': '+i.alt:''));
+        if(i.type==='video'){
+          const bild=el('canvas');bild.width=160;bild.height=160;bild.setAttribute('aria-hidden','true');
+          b.append(bild,el('span','momente-karte-play','▶'));standbildAnfordern(bild,i.src);
+        }else{const img=el('img');img.src=i.src;img.alt='';img.loading='lazy';b.append(img);}
+        b.onclick=()=>open(g.statusNr,b,n);reihe.append(b);
+      });
+      panel.append(kopf,reihe);
+    });
+  }
   window.renderNature=renderNature;
 })();
