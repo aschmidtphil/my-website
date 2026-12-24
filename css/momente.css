@@ -120,7 +120,7 @@
 .momente-ansicht>button:focus-visible,.momente-reisen>button:focus-visible,.momente-karte-panel button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .momente-karte{clear:both;--karte-h:min(72vh,720px)}
 .momente-karte-buehne{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:1rem;align-items:stretch}
-.momente-karte-flaeche{height:var(--karte-h);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text2);display:flex;align-items:center;justify-content:center}
+.momente-karte-flaeche{position:relative;z-index:0;isolation:isolate;height:var(--karte-h);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text2);display:flex;align-items:center;justify-content:center}
 .momente-karte-flaeche.leaflet-container{display:block}
 .momente-karte-panel{height:var(--karte-h);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:1rem 1.1rem;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--r)}
 .momente-karte-panel h3{font-family:var(--fh);font-size:1.15rem;margin:.2rem 0 .4rem}
