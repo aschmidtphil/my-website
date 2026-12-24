@@ -258,7 +258,11 @@
     dialog.querySelector('.momente-meta').textContent=[i.location,i.date?date(i.date):null,i.textIncomplete?'Text in der Bildschirmaufnahme abgeschnitten':null].filter(Boolean).join(' · ');
     if(i.externalOnly){
       media=el('a','momente-link-preview');media.href=i.externalUrl;media.target='_blank';media.rel='noopener noreferrer';media.setAttribute('aria-label',i.externalLabel||'Externen Link öffnen');
-      media.append(el('span','momente-link-preview-icon','▶'),el('strong','',i.externalLabel||'Externen Link öffnen'),el('small','','youtube.com'));
+      // Vorschau nach Ziel: YouTube rot mit ▶, GitHub dunkel mit </>, sonst neutral mit ↗ – der Host kommt aus der Adresse.
+      let host='';try{host=new URL(i.externalUrl).hostname.replace(/^www\./,'');}catch{}
+      const art=/(^|\.)(youtube\.com|youtu\.be)$/.test(host)?'youtube':/(^|\.)github\.com$/.test(host)?'github':'sonst';
+      media.classList.add('momente-link-'+art);
+      media.append(el('span','momente-link-preview-icon',art==='youtube'?'▶':art==='github'?'</>':'↗'),el('strong','',i.externalLabel||'Externen Link öffnen'),el('small','',art==='youtube'?'youtube.com':host));
       ready=true;stage.prepend(media);syncMusic();buttons();frame=requestAnimationFrame(tick);return;
     }
     media=el(i.type==='video'?'video':'img','momente-media');media.style.objectFit=i.fit==='cover'?'cover':'contain';media.style.objectPosition=i.objectPosition||'center';
