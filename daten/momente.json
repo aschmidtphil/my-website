@@ -5113,25 +5113,38 @@
           "id": "jp-tmg",
           "name": "Tokioter Rathaus (Aussichtsetage)",
           "lat": 35.68949,
-          "lon": 139.6917
+          "lon": 139.6917,
+          "tage": [
+            "2026-09-01",
+            "2026-09-05"
+          ]
         },
         {
           "id": "jp-nakano",
           "name": "Nakano",
           "lat": 35.70924,
-          "lon": 139.66568
+          "lon": 139.66568,
+          "tage": [
+            "2026-09-01"
+          ]
         },
         {
           "id": "jp-meiji",
           "name": "Meiji-Jingū",
           "lat": 35.67484,
-          "lon": 139.69962
+          "lon": 139.69962,
+          "tage": [
+            "2026-09-01"
+          ]
         },
         {
           "id": "jp-shibuya",
           "name": "Shibuya",
           "lat": 35.65949,
-          "lon": 139.70049
+          "lon": 139.70049,
+          "tage": [
+            "2026-09-01"
+          ]
         },
         {
           "id": "jp-unterkunft-shinjuku",
@@ -5144,49 +5157,76 @@
           "id": "jp-kabuki",
           "name": "Shinjuku / Kabukichō",
           "lat": 35.69454,
-          "lon": 139.70271
+          "lon": 139.70271,
+          "tage": [
+            "2026-09-02",
+            "2026-09-04",
+            "2026-09-05"
+          ]
         },
         {
           "id": "jp-akiba",
           "name": "Akihabara",
           "lat": 35.69889,
-          "lon": 139.77404
+          "lon": 139.77404,
+          "tage": [
+            "2026-09-02",
+            "2026-09-15"
+          ]
         },
         {
           "id": "jp-toyosu",
           "name": "Toyosu",
           "lat": 35.64567,
-          "lon": 139.78138
+          "lon": 139.78138,
+          "tage": [
+            "2026-09-02"
+          ]
         },
         {
           "id": "jp-planets",
           "name": "teamLab Planets",
           "lat": 35.64938,
-          "lon": 139.78972
+          "lon": 139.78972,
+          "tage": [
+            "2026-09-02"
+          ]
         },
         {
           "id": "jp-gyoen",
           "name": "Shinjuku Gyoen",
           "lat": 35.68507,
-          "lon": 139.70954
+          "lon": 139.70954,
+          "tage": [
+            "2026-09-03"
+          ]
         },
         {
           "id": "jp-ikebukuro",
           "name": "Pokémon Center Mega Tokyo (Ikebukuro)",
           "lat": 35.72884,
-          "lon": 139.71954
+          "lon": 139.71954,
+          "tage": [
+            "2026-09-03"
+          ]
         },
         {
           "id": "jp-hibiya",
           "name": "Hibiya-Park",
           "lat": 35.67404,
-          "lon": 139.75632
+          "lon": 139.75632,
+          "tage": [
+            "2026-09-04"
+          ]
         },
         {
           "id": "jp-borderless",
           "name": "teamLab Borderless",
           "lat": 35.66147,
-          "lon": 139.74082
+          "lon": 139.74082,
+          "tage": [
+            "2026-09-04"
+          ]
         },
         {
           "id": "jp-unterkunft-alpen",
@@ -5199,19 +5239,28 @@
           "id": "jp-bandokoro",
           "name": "Bandokoro-Wasserfall",
           "lat": 36.12751,
-          "lon": 137.65843
+          "lon": 137.65843,
+          "tage": [
+            "2026-09-07"
+          ]
         },
         {
           "id": "jp-zengoro",
           "name": "Zengoro-Wasserfall",
           "lat": 36.11815,
-          "lon": 137.61749
+          "lon": 137.61749,
+          "tage": [
+            "2026-09-08"
+          ]
         },
         {
           "id": "jp-ushidome",
           "name": "Norikura-Hochebene (Moore und Teiche)",
           "lat": 36.11396,
-          "lon": 137.61471
+          "lon": 137.61471,
+          "tage": [
+            "2026-09-08"
+          ]
         },
         {
           "id": "jp-unterkunft-kyoto",
@@ -5224,43 +5273,65 @@
           "id": "jp-kamo",
           "name": "Kamo-Fluss / Pontochō",
           "lat": 35.00424,
-          "lon": 135.77121
+          "lon": 135.77121,
+          "tage": [
+            "2026-09-10",
+            "2026-09-11"
+          ]
         },
         {
           "id": "jp-higashiyama",
           "name": "Kiyomizu-dera und Kōdai-ji",
           "lat": 34.997,
-          "lon": 135.7825
+          "lon": 135.7825,
+          "tage": [
+            "2026-09-11"
+          ]
         },
         {
           "id": "jp-maruyama",
           "name": "Maruyama-Park / Yasaka",
           "lat": 35.00376,
-          "lon": 135.78147
+          "lon": 135.78147,
+          "tage": [
+            "2026-09-11"
+          ]
         },
         {
           "id": "jp-nanzen",
           "name": "Nanzen-ji",
           "lat": 35.01152,
-          "lon": 135.79272
+          "lon": 135.79272,
+          "tage": [
+            "2026-09-12"
+          ]
         },
         {
           "id": "jp-philosophenweg",
           "name": "Philosophenweg",
           "lat": 35.01886,
-          "lon": 135.79447
+          "lon": 135.79447,
+          "tage": [
+            "2026-09-12"
+          ]
         },
         {
           "id": "jp-kinkaku",
           "name": "Kinkaku-ji (Goldener Pavillon)",
           "lat": 35.03952,
-          "lon": 135.72953
+          "lon": 135.72953,
+          "tage": [
+            "2026-09-13"
+          ]
         },
         {
           "id": "jp-biovortex",
           "name": "teamLab Biovortex Kyoto",
           "lat": 34.98362,
-          "lon": 135.76491
+          "lon": 135.76491,
+          "tage": [
+            "2026-09-13"
+          ]
         },
         {
           "id": "jp-unterkunft-kamata",
@@ -5273,7 +5344,10 @@
           "id": "jp-edo",
           "name": "Edo-Tokyo-Museum",
           "lat": 35.69644,
-          "lon": 139.79607
+          "lon": 139.79607,
+          "tage": [
+            "2026-09-15"
+          ]
         }
       ]
     },
@@ -5293,63 +5367,93 @@
           "name": "Barranco de las Angustias",
           "lat": 28.687,
           "lon": -17.899,
-          "ungefaehr": true
+          "ungefaehr": true,
+          "tage": [
+            "2026-12-16"
+          ]
         },
         {
           "id": "lp-cascada",
           "name": "Cascada de Colores",
           "lat": 28.70986,
-          "lon": -17.8768
+          "lon": -17.8768,
+          "tage": [
+            "2026-12-16"
+          ]
         },
         {
           "id": "lp-san-antonio",
           "name": "Volcán de San Antonio",
           "lat": 28.48277,
-          "lon": -17.84839
+          "lon": -17.84839,
+          "tage": [
+            "2026-12-17"
+          ]
         },
         {
           "id": "lp-vulkanweg",
           "name": "Vulkanweg Richtung Teneguía",
           "lat": 28.47,
           "lon": -17.845,
-          "ungefaehr": true
+          "ungefaehr": true,
+          "tage": [
+            "2026-12-17"
+          ]
         },
         {
           "id": "lp-salinas",
           "name": "Salinas de Fuencaliente",
           "lat": 28.45415,
-          "lon": -17.84105
+          "lon": -17.84105,
+          "tage": [
+            "2026-12-17"
+          ]
         },
         {
           "id": "lp-time",
           "name": "Mirador del Time",
           "lat": 28.6928,
           "lon": -17.9242,
-          "ungefaehr": true
+          "ungefaehr": true,
+          "tage": [
+            "2026-12-18"
+          ]
         },
         {
           "id": "lp-roque",
           "name": "Roque de los Muchachos",
           "lat": 28.75422,
-          "lon": -17.88488
+          "lon": -17.88488,
+          "tage": [
+            "2026-12-18"
+          ]
         },
         {
           "id": "lp-los-llanos",
           "name": "Los Llanos de Aridane",
           "lat": 28.65922,
-          "lon": -17.91519
+          "lon": -17.91519,
+          "tage": [
+            "2026-12-18"
+          ]
         },
         {
           "id": "lp-cumbrecita",
           "name": "Mirador de La Cumbrecita",
           "lat": 28.69787,
-          "lon": -17.85657
+          "lon": -17.85657,
+          "tage": [
+            "2026-12-19"
+          ]
         },
         {
           "id": "lp-bejenado",
           "name": "Pico Bejenado",
           "lat": 28.6925,
-          "lon": -17.87687
+          "lon": -17.87687,
+          "tage": [
+            "2026-12-19"
+          ]
         },
         {
           "id": "lp-unterkunft-2",
@@ -5362,19 +5466,28 @@
           "id": "lp-las-nieves",
           "name": "Real Santuario de Las Nieves",
           "lat": 28.69411,
-          "lon": -17.78309
+          "lon": -17.78309,
+          "tage": [
+            "2026-12-20"
+          ]
         },
         {
           "id": "lp-galga",
           "name": "Cubo de la Galga",
           "lat": 28.75617,
-          "lon": -17.78169
+          "lon": -17.78169,
+          "tage": [
+            "2026-12-21"
+          ]
         },
         {
           "id": "lp-nogales",
           "name": "Playa de Nogales",
           "lat": 28.75997,
-          "lon": -17.74051
+          "lon": -17.74051,
+          "tage": [
+            "2026-12-21"
+          ]
         }
       ]
     }
@@ -5387,11 +5500,12 @@
     },
     "frueher": [
       {
-        "id": "athen-2016",
+        "id": "athen-2015",
         "name": "Athen",
-        "jahr": 2016,
+        "jahr": 2015,
         "lat": 37.9838,
-        "lon": 23.7275
+        "lon": 23.7275,
+        "flug": true
       },
       {
         "id": "australien-2015",
@@ -5399,14 +5513,25 @@
         "jahr": 2015,
         "lat": -25.2744,
         "lon": 133.7751,
-        "land": true
+        "land": true,
+        "flug": true
+      },
+      {
+        "id": "australien-2016",
+        "name": "Australien",
+        "jahr": 2016,
+        "lat": -25.2744,
+        "lon": 133.7751,
+        "land": true,
+        "flug": true
       },
       {
         "id": "lyon-2015",
         "name": "Lyon",
         "jahr": 2015,
         "lat": 45.764,
-        "lon": 4.8357
+        "lon": 4.8357,
+        "flug": true
       },
       {
         "id": "prag-2015",

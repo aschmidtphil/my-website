@@ -153,7 +153,9 @@
         const orte=new Set();
         data.karten.forEach(k=>{
           if(!k.id||!k.titel||!Array.isArray(k.orte)||!k.orte.length)throw Error('Ungültige Karte');
-          k.orte.forEach(o=>{if(!o.id||orte.has(o.id)||typeof o.name!=='string'||!o.name||!Number.isFinite(o.lat)||!Number.isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw Error('Ungültiger Kartenort');orte.add(o.id);});
+          k.orte.forEach(o=>{if(!o.id||orte.has(o.id)||typeof o.name!=='string'||!o.name||!Number.isFinite(o.lat)||!Number.isFinite(o.lon)||Math.abs(o.lat)>90||Math.abs(o.lon)>180)throw Error('Ungültiger Kartenort');orte.add(o.id);
+            // Besuchstage sind Zusatz: ungültige Angaben weglassen statt die Karte zu verwerfen.
+            if(o.tage!==undefined&&!(Array.isArray(o.tage)&&o.tage.length&&o.tage.every(t=>/^\d{4}-\d{2}-\d{2}$/.test(t)&&Number.isFinite(Date.parse(t)))))delete o.tage;});
         });
         data.statuses.forEach(s=>s.items.forEach(i=>{if(i.ort!==undefined&&!orte.has(i.ort))throw Error('Unbekannter Ort '+i.ort);}));
       }
@@ -411,7 +413,7 @@
   }
   // ── Übersicht „Alle Reisen“ ──
   // Fluglinien starten bei „Deutschland“ (geografische Mitte), nie an einem Flughafen.
-  // Frühere Reisen: nur Ort und Jahr, ohne Bilder und ohne Anreiselinie (Verkehrsmittel unbekannt).
+  // Frühere Reisen: nur Ort und Jahr, ohne Bilder; Fluglinie nur bei "flug": true (sonst Zug/Auto).
   function reiseMitte(r){const o=nichtUnterkunft(r);return [o.reduce((s,x)=>s+x.lat,0)/o.length,o.reduce((s,x)=>s+x.lon,0)/o.length];}
   // Flacher Bogen (quadratische Bézierkurve), nach Norden gewölbt; Rückgabe: Stützpunkte.
   function bogen(a,b){
@@ -459,8 +461,13 @@
     const u=archive.reiseuebersicht,reisen=archive.karten||[],start=[u.start.lat,u.start.lon],frueher=u.frueher||[];
     if(neuAusrichten||!karte._loaded)karte.fitBounds(uebersichtsGrenzen(),{...uebersichtsRand(),animate:false});
     karteEbene=L.layerGroup().addTo(karte);
-    frueher.forEach(f=>{
-      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(f.name+' · '+f.jahr,{direction:'top',offset:[0,-6]})
+    // Gleicher Ort, mehrere Jahre (Australien 2015 und 2016): ein Punkt, eine Linie, Jahre im Tooltip.
+    const punkte=new Map();
+    frueher.forEach(f=>{const k=f.lat+','+f.lon,p=punkte.get(k)||{f,jahre:[],flug:false};p.jahre.push(f.jahr);p.flug=p.flug||f.flug===true;punkte.set(k,p);});
+    punkte.forEach(({f,jahre,flug})=>{
+      // Geflogen (Angabe von Alexander): dünne Linie ohne Flugzeug, damit die Reisen mit Bildern vorn bleiben.
+      if(flug)L.polyline(bogen(start,[f.lat,f.lon]),{className:'momente-flug momente-flug-frueher',weight:1.5,dashArray:'3 6',interactive:false}).addTo(karteEbene);
+      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(f.name+' · '+jahre.sort().join(', '),{direction:'top',offset:[0,-6]})
         .on('click',e=>e.target.openTooltip()).addTo(karteEbene);
     });
     reisen.forEach(r=>{
@@ -612,6 +619,13 @@
       v.onerror=ende;v.src=src;
     }
   }
+  // Besuchstage kompakt: „4. Sept.“ (kurz) bzw. „1. und 5. September“ (lang), Monate zusammengefasst.
+  function tageText(tage,kurz){
+    const mon=new Intl.DateTimeFormat('de-DE',{month:kurz?'short':'long',timeZone:'UTC'}),gruppen=[];
+    tage.forEach(t=>{const d=new Date(t),m=mon.format(d),g=gruppen[gruppen.length-1];
+      if(g&&g.m===m)g.t.push(d.getUTCDate()+'.');else gruppen.push({m,t:[d.getUTCDate()+'.']});});
+    return gruppen.map(g=>(g.t.length>1?g.t.slice(0,-1).join(', ')+' und '+g.t[g.t.length-1]:g.t[0])+' '+g.m).join(' · ');
+  }
   function panelZeichnen(reise){
     const panel=document.getElementById('momente-karte-panel');panel.replaceChildren();
     const o=karteOrt&&reise.orte.find(x=>x.id===karteOrt),nummern=nummernVon(reise),folge=nichtUnterkunft(reise);
@@ -632,7 +646,7 @@
         else{
           const bild=el('span','momente-karte-daumen'),t=titelbild(x.id);if(t)bild.append(vorschauBild(t));bild.append(el('b','',String(nummern[x.id])));
           const anzahl=bilderAm(x.id);
-          b.append(bild,el('span','momente-karte-name',x.name),el('small','',anzahl===1?'1 Bild':anzahl+' Bilder'));
+          b.append(bild,el('span','momente-karte-name',x.name),el('small','',(x.tage?tageText(x.tage.slice(0,1),true)+' · ':'')+(anzahl===1?'1 Bild':anzahl+' Bilder')));
         }
         b.onclick=()=>ortWaehlen(x.id);li.append(b);liste.append(li);
       });
@@ -662,10 +676,11 @@
     const titel=el('h3','momente-karte-ortstitel');
     if(o.unterkunft)titel.textContent='🏠 Unterkunft';else titel.append(el('span','momente-karte-nr',String(nummern[o.id])),el('span','',o.name));
     panel.append(titel);
+    if(o.tage)panel.append(el('p','momente-karte-besuch','Dort am '+tageText(o.tage,false)));
     if(o.ungefaehr)panel.append(el('p','momente-karte-tipp','Lage ungefähr – der Punkt ist geschätzt.'));
     if(o.unterkunft)return;   // Unterkünfte: nur Überschrift, keine Bilder
     folienAm(o.id).forEach(g=>{
-      const kopf=el('h4','',g.status.title.replace(/\s*·\s*\d{1,2}\.\s+\S+\s+\d{4}$/,''));kopf.append(el('small','',date(g.status.publishedAt)));
+      const kopf=el('h4','',g.status.title.replace(/\s*·\s*\d{1,2}\.\s+\S+\s+\d{4}$/,''));kopf.append(el('small','','Status vom '+date(g.status.publishedAt)));   // Veröffentlichung, nicht Besuch
       const reihe=el('div','momente-karte-folien');
       g.folien.forEach(n=>{
         const i=g.status.items[n],b=el('button');b.type='button';
