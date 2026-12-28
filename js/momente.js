@@ -294,50 +294,66 @@
   window.addEventListener('hashchange',()=>{if(location.hash.split('/')[0]!=='#nature'){musicWanted=false;close();disableMusic();}});
   window.addEventListener('pagehide',()=>{musicWanted=false;close();disableMusic();});
   window.stopMomente=()=>{musicWanted=false;close();disableMusic();};
-  // ── Reisekarte (seit 23.12.2026) ──────────────────────────────────────────
+  // ── Reisekarte (seit 23.12.2026, überarbeitet 26.12.2026) ─────────────────
   // Daten: archive.karten[] (Ortsname + Koordinate der Sehenswürdigkeit, Reihenfolge = erster Besuch)
   // und je Folie das Feld "ort". Keine Aufnahmezeiten, keine Kamera-GPS-Werte, keine Dateinamen.
   // Leaflet und die OSM-Kacheln werden erst beim Umschalten auf „Karte“ geladen.
-  let karte=null,karteEbene=null,karteReise=null,karteOrt=null,karteReiseAktiv=null,pinEbene=null;
-  const BUENDEL_PX=34;   // Punkte, die näher als so viele Pixel liegen, werden zu einem Bündel
+  // Vorschaubilder (240 px, ~10 KB) liegen unter assets/momente/vorschau/ und werden aus dem Pfad
+  // der Folie abgeleitet (vorschauVon); fehlt eines, wird das Original bzw. ein Videostandbild genommen.
+  // Bedienung auf Touchgeräten: ein Finger scrollt die Seite, zwei Finger verschieben und zoomen die Karte.
+  let karte=null,karteEbene=null,karteReise=null,karteOrt=null,karteReiseAktiv=null,pinEbene=null,tour=null,ortFolien=new Map();
+  const BUENDEL_PX=46;        // Fotopunkte, die näher als so viele Pixel liegen, werden zu einem Bündel
+  const TOUR_MS=4200;         // Verweildauer je Ort beim Abspielen einer Reise
+  const FLUG_S=1.1;           // Dauer der Kamerafahrt zu einem Ort (Sekunden)
+  const grob=()=>window.matchMedia('(pointer:coarse)').matches;
+  const ruhig=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vorschauVon=src=>src.replace(/^assets\/momente\//,'assets/momente/vorschau/').replace(/\.[a-z0-9]+$/i,'.webp');
   function karteEinrichten(){
+    tourStoppen();
     const schalter=document.getElementById('momente-ansicht'),bereich=document.getElementById('momente-karte');
     if(!schalter||!bereich)return;
-    if(karte&&!karte.getContainer().isConnected){karte.remove();karte=null;karteEbene=null;}
+    if(karte&&!karte.getContainer().isConnected){karte.remove();karte=null;karteEbene=null;pinEbene=null;}
     const reisen=archive.karten||[];
     schalter.hidden=!reisen.length;if(!reisen.length)return;
+    // Folien je Ort einmal sammeln (die Punkte werden bei jedem Zoom neu gezeichnet).
+    ortFolien=new Map();
+    archive.statuses.forEach((s,statusNr)=>s.items.forEach((i,n)=>{if(!i.ort)return;
+      const liste=ortFolien.get(i.ort)||[];let g=liste.find(x=>x.statusNr===statusNr);
+      if(!g){g={status:s,statusNr,folien:[]};liste.push(g);}g.folien.push(n);ortFolien.set(i.ort,liste);}));
     const uebersicht=Boolean(archive.reiseuebersicht);
     // Voreinstellung: Übersicht „Alle Reisen“, sonst die neueste Reise.
     if(!(karteReise==='alle'&&uebersicht)&&!reisen.some(r=>r.id===karteReise))karteReise=uebersicht?'alle':reisen[reisen.length-1].id;
     karteOrt=null;
     schalter.querySelectorAll('[data-ansicht]').forEach(b=>b.onclick=()=>ansichtWechseln(b.dataset.ansicht));
     const wahl=document.getElementById('momente-reisen');wahl.replaceChildren();
-    if(uebersicht){const b=el('button','','🌍 Alle Reisen');b.type='button';b.dataset.reise='alle';
-      b.onclick=()=>{karteReise='alle';karteOrt=null;karteZeichnen(true);};wahl.append(b);}
-    [...reisen].reverse().forEach(r=>{
-      const b=el('button','',r.titel);b.type='button';b.dataset.reise=r.id;
-      b.onclick=()=>{karteReise=r.id;karteOrt=null;karteZeichnen(true);};wahl.append(b);
-    });
+    if(uebersicht){const b=el('button','','🌍 Alle Reisen');b.type='button';b.dataset.reise='alle';b.onclick=()=>reiseOeffnen('alle');wahl.append(b);}
+    [...reisen].reverse().forEach(r=>{const b=el('button','',r.titel);b.type='button';b.dataset.reise=r.id;b.onclick=()=>reiseOeffnen(r.id);wahl.append(b);});
     ansichtWechseln('status');
   }
   function ansichtWechseln(ansicht){
-    const istKarte=ansicht==='karte';
+    const istKarte=ansicht==='karte';tourStoppen();
     document.querySelectorAll('#momente-ansicht [data-ansicht]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ansicht===ansicht)));
     document.getElementById('momente-grid').hidden=istKarte;
     document.getElementById('momente-state').hidden=istKarte;
     document.getElementById('momente-karte').hidden=!istKarte;
     if(istKarte)karteZeichnen(true);
   }
-  // Alle Folien eines Ortes, chronologisch nach Status (älteste zuerst) gruppiert.
-  function folienAm(ortId){
-    const gruppen=[];
-    archive.statuses.forEach((s,statusNr)=>{
-      const folien=[];s.items.forEach((i,n)=>{if(i.ort===ortId)folien.push(n);});
-      if(folien.length)gruppen.push({status:s,statusNr,folien});
-    });
-    return gruppen.reverse();
+  // Alle Folien eines Ortes, nach Status gruppiert (neuester zuerst).
+  const folienAm=ortId=>[...(ortFolien.get(ortId)||[])].reverse();
+  const bilderAm=ortId=>(ortFolien.get(ortId)||[]).reduce((n,g)=>n+g.folien.length,0);
+  // Titelbild eines Ortes: erste Folie des ältesten Status.
+  function titelbild(ortId){const g=(ortFolien.get(ortId)||[])[0];return g?g.status.items[g.folien[0]]:null;}
+  // Vorschaubild als <img>; Rückfall: Original (Bild) oder Standbild ins Canvas (Video).
+  function vorschauBild(item){
+    const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=vorschauVon(item.src);
+    img.onerror=()=>{img.onerror=null;
+      if(item.type!=='video'){img.src=item.src;return;}
+      const c=el('canvas');c.width=160;c.height=160;c.setAttribute('aria-hidden','true');img.replaceWith(c);standbildAnfordern(c,item.src);};
+    return img;
   }
-  function karteZeichnen(neuAusrichten){
+  const nichtUnterkunft=reise=>reise.orte.filter(o=>!o.unterkunft);
+  function nummernVon(reise){const n={};nichtUnterkunft(reise).forEach((o,k)=>{n[o.id]=k+1;});return n;}
+  function karteZeichnen(neuAusrichten,animieren=neuAusrichten){
     const flaeche=document.getElementById('momente-karte-flaeche');if(!flaeche)return;
     const alle=karteReise==='alle'&&archive.reiseuebersicht;
     const reise=(archive.karten||[]).find(r=>r.id===karteReise);if(!reise&&!alle)return;
@@ -350,35 +366,53 @@
         .catch(()=>{flaeche.textContent='Die Karte konnte nicht geladen werden.';});
       return;
     }
-    if(!karte){
-      karte=L.map(flaeche,{scrollWheelZoom:false,zoomSnap:.5});
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,updateWhenIdle:true,
-        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}).addTo(karte);
-      // Mausrad erst nach einem Klick in die Karte, damit die Seite beim Scrollen nicht hängen bleibt.
-      karte.on('click',()=>karte.scrollWheelZoom.enable());
-      karte.on('mouseout',()=>karte.scrollWheelZoom.disable());
-      // Bündelung hängt vom Maßstab ab und wird nach jedem Zoom neu berechnet.
-      karte.on('zoomend',pinsZeichnen);
-    }
+    if(!karte)karteAnlegen(flaeche);
     // Übersicht: auf schmalen Bildschirmen niedrigere Karte (Welt ist breiter als hoch), siehe css/momente.css.
     document.getElementById('momente-karte').classList.toggle('ist-uebersicht',Boolean(alle));
     karte.invalidateSize();
     if(karteEbene)karteEbene.remove();
-    if(alle){uebersichtZeichnen(neuAusrichten);return;}
+    if(alle){kartenHoehe(null);karte.invalidateSize();uebersichtZeichnen(neuAusrichten,animieren);return;}
     const punkte=reise.orte.map(o=>[o.lat,o.lon]);
     karteReiseAktiv=reise;
     // Erst den Ausschnitt setzen, dann zeichnen: Linie und Bündelung rechnen in Bildschirmpixeln.
-    if(neuAusrichten||!karte._loaded)karte.fitBounds(L.latLngBounds(punkte),{padding:[28,28],maxZoom:14,animate:false});
+    if(neuAusrichten||!karte._loaded){kartenHoehe(L.latLngBounds(punkte));karte.invalidateSize();karte.fitBounds(L.latLngBounds(punkte),{...reiseRand(),animate:false});}
     karteEbene=L.layerGroup().addTo(karte);
     // Durchgezogen mit weißem Rand: OSM zeichnet Fährlinien selbst blau gestrichelt, das wäre verwechselbar.
-    L.polyline(punkte,{className:'momente-route-rand',weight:5,interactive:false}).addTo(karteEbene);
-    L.polyline(punkte,{className:'momente-route',weight:2.5,interactive:false}).addTo(karteEbene);
+    const linien=[L.polyline(punkte,{className:'momente-route-rand',weight:5,interactive:false}),L.polyline(punkte,{className:'momente-route',weight:2.5,interactive:false})];
+    linien.forEach(l=>l.addTo(karteEbene));
+    if(animieren&&!ruhig()){linien.forEach(linieEinzeichnen);flaeche.classList.add('momente-karte-neu');setTimeout(()=>flaeche.classList.remove('momente-karte-neu'),1800);}
     pinsZeichnen();
+  }
+  function karteAnlegen(flaeche){
+    // Touch: kein Ziehen mit einem Finger, damit die Seite scrollt; Zwei-Finger-Geste verschiebt und zoomt.
+    karte=L.map(flaeche,{scrollWheelZoom:false,zoomSnap:.5,dragging:!grob()});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,updateWhenIdle:true,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}).addTo(karte);
+    // Mausrad erst nach einem Klick in die Karte, damit die Seite beim Scrollen nicht hängen bleibt.
+    karte.on('click',()=>karte.scrollWheelZoom.enable());
+    karte.on('mouseout',()=>karte.scrollWheelZoom.disable());
+    // Bündelung hängt vom Maßstab ab und wird nach jedem Zoom neu berechnet.
+    karte.on('zoomend',pinsZeichnen);
+    // Kurzer Hinweis über der Karte, wenn eine Geste nicht die Karte bewegt.
+    const hinweis=el('div','momente-karte-hinweis');hinweis.setAttribute('aria-hidden','true');flaeche.append(hinweis);let uhr=0;
+    const zeigen=text=>{hinweis.textContent=text;hinweis.classList.add('sichtbar');clearTimeout(uhr);uhr=setTimeout(()=>hinweis.classList.remove('sichtbar'),1500);};
+    flaeche.addEventListener('touchmove',e=>{if(e.touches.length===1&&!karte.dragging.enabled())zeigen('Karte mit zwei Fingern verschieben');},{passive:true});
+    flaeche.addEventListener('wheel',()=>{if(!karte.scrollWheelZoom.enabled())zeigen('Zum Zoomen erst in die Karte klicken');},{passive:true});
+    // Jede eigene Bewegung der Karte hält eine laufende Reise an.
+    ['pointerdown','wheel'].forEach(t=>flaeche.addEventListener(t,()=>tourStoppen(),{passive:true}));
+  }
+  // Linie wie mit dem Stift einzeichnen (nur beim Öffnen einer Reise).
+  function linieEinzeichnen(linie){
+    const p=linie.getElement&&linie.getElement();if(!p||!p.getTotalLength)return;
+    const len=p.getTotalLength();if(!len)return;
+    p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();
+    p.style.transition='stroke-dashoffset 1.5s ease-in-out';p.style.strokeDashoffset='0';
+    setTimeout(()=>{p.style.transition='';p.style.strokeDasharray='';p.style.strokeDashoffset='';},1600);
   }
   // ── Übersicht „Alle Reisen“ ──
   // Fluglinien starten bei „Deutschland“ (geografische Mitte), nie an einem Flughafen.
   // Frühere Reisen: nur Ort und Jahr, ohne Bilder und ohne Anreiselinie (Verkehrsmittel unbekannt).
-  function reiseMitte(r){const o=r.orte.filter(x=>!x.unterkunft);return [o.reduce((s,x)=>s+x.lat,0)/o.length,o.reduce((s,x)=>s+x.lon,0)/o.length];}
+  function reiseMitte(r){const o=nichtUnterkunft(r);return [o.reduce((s,x)=>s+x.lat,0)/o.length,o.reduce((s,x)=>s+x.lon,0)/o.length];}
   // Flacher Bogen (quadratische Bézierkurve), nach Norden gewölbt; Rückgabe: Stützpunkte.
   function bogen(a,b){
     const dx=b[1]-a[1],dy=b[0]-a[0],len=Math.hypot(dx,dy)||1;let nx=-dy/len,ny=dx/len;if(ny<0){nx=-nx;ny=-ny;}
@@ -388,15 +422,42 @@
   }
   function beschriftung(cls,text){return L.divIcon({className:'momente-etikett '+cls,html:'<span>'+escapeText(text)+'</span>',iconSize:[0,0]});}
   function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function reiseOeffnen(id){karteReise=id;karteOrt=null;karteZeichnen(true);const b=document.querySelector('#momente-reisen [data-reise="'+id+'"]');if(b)b.focus({preventScroll:true});}
-  function uebersichtZeichnen(neuAusrichten){
+  // Reise öffnen; mit Kamerafahrt, wenn die Karte schon steht.
+  function reiseOeffnen(id){
+    tourStoppen();
+    const reise=(archive.karten||[]).find(r=>r.id===id);
+    if(!karte||!karte._loaded||ruhig()||(id==='alle'&&!archive.reiseuebersicht)||(id!=='alle'&&!reise)){karteReise=id;karteOrt=null;karteZeichnen(true);return;}
+    karteReise=id;karteOrt=null;
+    if(karteEbene){karteEbene.remove();karteEbene=null;}if(pinEbene){pinEbene.remove();pinEbene=null;}karteReiseAktiv=null;
+    const ziel=id==='alle'?uebersichtsGrenzen():L.latLngBounds(reise.orte.map(o=>[o.lat,o.lon]));
+    document.getElementById('momente-karte').classList.toggle('ist-uebersicht',id==='alle');kartenHoehe(id==='alle'?null:ziel);karte.invalidateSize();
+    const opt=id==='alle'?uebersichtsRand():reiseRand();
+    if(id==='alle')uebersichtPanel();else panelZeichnen(reise);
+    document.querySelectorAll('#momente-reisen [data-reise]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reise===id)));
+    karte.once('moveend',()=>{if(karteReise===id)karteZeichnen(false,true);});
+    karte.flyToBounds(ziel,{...opt,duration:1.4});
+  }
+  function uebersichtsGrenzen(){
+    const u=archive.reiseuebersicht;
+    return L.latLngBounds([[u.start.lat,u.start.lon],...(archive.karten||[]).map(reiseMitte),...(u.frueher||[]).map(f=>[f.lat,f.lon])]);
+  }
+  // Rand um eine Reise: seitlich Platz für die breiten Bündel („13 Orte“), oben für den aktiven Fotopunkt.
+  const reiseRand=()=>({paddingTopLeft:[58,46],paddingBottomRight:[58,30],maxZoom:14});
+  // Telefon: Kartenhöhe nach dem Seitenverhältnis der Reise (Japan ist breit, La Palma hoch), damit kein
+  // halber Bildschirm leeres Meer zeigt und die Bildleiste sofort sichtbar ist. Grenzen: 260 px bis 46 % der Höhe.
+  function kartenHoehe(grenzen){
+    const bereich=document.getElementById('momente-karte');if(!bereich)return;
+    if(!grenzen||!window.matchMedia('(max-width:900px)').matches){bereich.style.removeProperty('--karte-h');return;}
+    const a=L.CRS.EPSG3857.latLngToPoint(grenzen.getNorthWest(),10),b=L.CRS.EPSG3857.latLngToPoint(grenzen.getSouthEast(),10);
+    const breite=document.getElementById('momente-karte-flaeche').clientWidth||bereich.clientWidth,verh=Math.abs(b.y-a.y)/Math.max(1,Math.abs(b.x-a.x));
+    bereich.style.setProperty('--karte-h',Math.round(Math.min(innerHeight*.46,Math.max(260,(breite-116)*verh+76)))+'px');
+  }
+  // Seitlicher Rand für die Reise-Etiketten; auf schmalen Bildschirmen kleiner, sonst schrumpft die Welt.
+  function uebersichtsRand(){const rand=Math.min(80,Math.round(karte.getSize().x*.08));return {paddingTopLeft:[rand,40],paddingBottomRight:[rand,20],maxZoom:5};}
+  function uebersichtZeichnen(neuAusrichten,animieren){
     karteReiseAktiv=null;if(pinEbene){pinEbene.remove();pinEbene=null;}
     const u=archive.reiseuebersicht,reisen=archive.karten||[],start=[u.start.lat,u.start.lon],frueher=u.frueher||[];
-    const alle=[start,...reisen.map(reiseMitte),...frueher.map(f=>[f.lat,f.lon])];
-    if(neuAusrichten||!karte._loaded){
-      // Seitlicher Rand für die Reise-Etiketten; auf schmalen Bildschirmen kleiner, sonst schrumpft die Welt.
-      const rand=Math.min(80,Math.round(karte.getSize().x*.08));
-      karte.fitBounds(L.latLngBounds(alle),{paddingTopLeft:[rand,40],paddingBottomRight:[rand,20],maxZoom:5,animate:false});}
+    if(neuAusrichten||!karte._loaded)karte.fitBounds(uebersichtsGrenzen(),{...uebersichtsRand(),animate:false});
     karteEbene=L.layerGroup().addTo(karte);
     frueher.forEach(f=>{
       L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(f.name+' · '+f.jahr,{direction:'top',offset:[0,-6]})
@@ -404,25 +465,39 @@
     });
     reisen.forEach(r=>{
       const ziel=reiseMitte(r),pts=bogen(start,ziel);
-      L.polyline(pts,{className:'momente-flug',weight:2,dashArray:'6 8',interactive:false}).addTo(karteEbene);
+      const linie=L.polyline(pts,{className:'momente-flug',weight:2,dashArray:'6 8',interactive:false}).addTo(karteEbene);
       // Flugzeug in Bogenmitte, in Flugrichtung gedreht (Bildschirmwinkel aus Nachbarpunkten).
-      const p1=karte.latLngToLayerPoint(pts[15]),p2=karte.latLngToLayerPoint(pts[17]),w=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
-      L.marker(pts[16],{icon:L.divIcon({className:'momente-flugzeug',html:'<span style="transform:rotate('+w.toFixed(0)+'deg)">✈\uFE0E</span>',iconSize:[22,22]}),interactive:false,keyboard:false}).addTo(karteEbene);
+      const winkel=k=>{const a=karte.latLngToLayerPoint(pts[Math.max(0,k-1)]),b=karte.latLngToLayerPoint(pts[Math.min(32,k+1)]);return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;};
+      const flugzeug=L.marker(pts[16],{icon:L.divIcon({className:'momente-flugzeug',html:'<span style="transform:rotate('+winkel(16).toFixed(0)+'deg)">✈\uFE0E</span>',iconSize:[22,22]}),interactive:false,keyboard:false}).addTo(karteEbene);
+      if(animieren&&!ruhig())flugAnimieren(linie,flugzeug,pts,winkel);
       const m=L.marker(ziel,{icon:beschriftung('momente-etikett-reise',r.titel),title:r.titel+' – Karte öffnen',alt:r.titel,zIndexOffset:500,riseOnHover:true});
       m.on('click',()=>reiseOeffnen(r.id));m.addTo(karteEbene);
     });
     L.marker(start,{icon:beschriftung('momente-etikett-start',u.start.name),interactive:false,keyboard:false}).addTo(karteEbene);
   }
+  // Flug einblenden: Das Flugzeug fliegt bis zur Bogenmitte, die Linie wächst bis zum Ziel.
+  function flugAnimieren(linie,flugzeug,pts,winkel){
+    const dauer=1600,t0=performance.now(),span=()=>flugzeug.getElement()&&flugzeug.getElement().firstChild;
+    const schritt=jetzt=>{
+      if(!linie._map)return;
+      const t=Math.min(1,(jetzt-t0)/dauer),e=1-Math.pow(1-t,3),k=Math.max(1,Math.round(32*e)),f=Math.min(16,k);
+      linie.setLatLngs(pts.slice(0,k+1));flugzeug.setLatLng(pts[f]);const s=span();if(s)s.style.transform='rotate('+winkel(f).toFixed(0)+'deg)';
+      if(t<1)requestAnimationFrame(schritt);
+    };
+    linie.setLatLngs(pts.slice(0,2));flugzeug.setLatLng(pts[0]);requestAnimationFrame(schritt);
+  }
   function uebersichtPanel(){
-    const panel=document.getElementById('momente-karte-panel'),u=archive.reiseuebersicht;panel.replaceChildren();
-    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Gestrichelt: Flüge ab Deutschland (ohne Abflugort). Reise wählen, um Orte und Bilder zu sehen.'));
-    panel.append(el('h4','','Mit Bildern aus den Status'));
-    const liste=el('ul','momente-karte-liste');
+    const panel=document.getElementById('momente-karte-panel'),u=archive.reiseuebersicht;panel.replaceChildren();panel.classList.remove('ist-ort');
+    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Reise antippen – hier oder auf der Karte –, um ihre Orte und Bilder zu sehen. Gestrichelt: Flüge ab Deutschland.'));
+    const liste=el('ul','momente-karte-reiseliste');
     [...(archive.karten||[])].reverse().forEach(r=>{
-      const li=el('li'),b=el('button');b.type='button';
-      const orte=r.orte.filter(o=>!o.unterkunft),bilder=orte.reduce((n,o)=>n+folienAm(o.id).reduce((m,g)=>m+g.folien.length,0),0);
-      b.append(el('span','momente-karte-nr momente-karte-haus','✈'),el('span','',r.titel),el('small','',orte.length+' Orte · '+bilder+' Bilder'));
-      b.onclick=()=>reiseOeffnen(r.id);li.append(b);liste.append(li);
+      const li=el('li'),b=el('button','momente-karte-reise');b.type='button';
+      const orte=nichtUnterkunft(r),bilder=orte.reduce((n,o)=>n+bilderAm(o.id),0);
+      // Collage aus drei Orten (Anfang, Mitte, Ende der Reise).
+      const collage=el('span','momente-karte-collage');collage.setAttribute('aria-hidden','true');
+      [...new Set([0,Math.floor(orte.length/2),orte.length-1])].forEach(k=>{const t=titelbild(orte[k].id);if(t)collage.append(vorschauBild(t));});
+      const text=el('span','momente-karte-reise-text');text.append(el('strong','',r.titel),el('small','',orte.length+' Orte · '+bilder+' Bilder'));
+      b.append(collage,text);b.onclick=()=>reiseOeffnen(r.id);li.append(b);liste.append(li);
     });
     panel.append(liste);
     const frueher=[...(u.frueher||[])].sort((a,b)=>b.jahr-a.jahr||a.name.localeCompare(b.name,'de'));
@@ -432,51 +507,95 @@
     frueher.forEach(f=>{
       const li=el('li'),b=el('button');b.type='button';
       b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name),el('small','',String(f.jahr)));
-      b.onclick=()=>{if(!karte)return;karte.setView([f.lat,f.lon],f.land?4:10);
-        karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});};
+      b.onclick=()=>{if(!karte)return;const z=f.land?4:10;
+        const tip=()=>karteEbene&&karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});
+        if(ruhig()){karte.setView([f.lat,f.lon],z);tip();}else{karte.once('moveend',tip);karte.flyTo([f.lat,f.lon],z,{duration:FLUG_S+.3});}};
       li.append(b);fl.append(li);
     });
     panel.append(fl);
   }
-  // Punkte zeichnen; nahe beieinander liegende werden gebündelt (Zahl = Anzahl Orte, Klick zoomt hinein).
+  // Fotopunkte zeichnen: rundes Titelbild mit Nummer (Reihenfolge des ersten Besuchs).
+  // Nahe beieinander liegende Orte werden gebündelt (Klick zoomt hinein).
   function pinsZeichnen(){
     if(!karte||!karteReiseAktiv)return;
     if(pinEbene)pinEbene.remove();
     pinEbene=L.layerGroup().addTo(karte);
-    const nummern={};let nummer=0;karteReiseAktiv.orte.forEach(o=>{if(!o.unterkunft)nummern[o.id]=++nummer;});
-    const buendel=[];
+    const nummern=nummernVon(karteReiseAktiv),buendel=[];
     // Unterkünfte werden nie gebündelt; sie liegen ohnehin unter den Ortspunkten (zIndexOffset).
     karteReiseAktiv.orte.forEach(o=>{
       const p=karte.latLngToLayerPoint([o.lat,o.lon]);
       const b=!o.unterkunft&&buendel.find(x=>!x.orte[0].unterkunft&&x.p.distanceTo(p)<BUENDEL_PX);
       if(b){b.orte.push(o);b.p=b.p.multiplyBy(b.orte.length-1).add(p).divideBy(b.orte.length);}else buendel.push({p,orte:[o]});
     });
+    let lfd=0;
     buendel.forEach(b=>{
+      const innen=el('span','momente-pin-innen');innen.style.setProperty('--i',String(lfd++));
       if(b.orte.length===1){
         const o=b.orte[0],nr=nummern[o.id];
-        const icon=L.divIcon({className:'momente-pin'+(o.unterkunft?' momente-pin-haus':'')+(o.ungefaehr?' momente-pin-ungefaehr':'')+(o.id===karteOrt?' aktiv':''),
-          html:o.unterkunft?'🏠':String(nr),iconSize:o.unterkunft?[26,26]:[30,30]});
-        const m=L.marker([o.lat,o.lon],{icon,title:o.unterkunft?'Unterkunft':nr+'. '+o.name,alt:o.name,zIndexOffset:o.unterkunft?-100:0,riseOnHover:true});
+        if(o.unterkunft){
+          innen.textContent='🏠';
+          const m=L.marker([o.lat,o.lon],{icon:L.divIcon({className:'momente-pin momente-pin-haus'+(o.id===karteOrt?' aktiv':''),html:innen,iconSize:[26,26]}),title:'Unterkunft',alt:'Unterkunft',zIndexOffset:-100});
+          m.on('click',()=>ortWaehlen(o.id,false));m.addTo(pinEbene);return;
+        }
+        const t=titelbild(o.id);if(t)innen.append(vorschauBild(t));innen.append(el('b','',String(nr)));
+        const icon=L.divIcon({className:'momente-pin momente-pin-foto'+(o.ungefaehr?' momente-pin-ungefaehr':'')+(o.id===karteOrt?' aktiv':''),html:innen,iconSize:[44,44]});
+        const m=L.marker([o.lat,o.lon],{icon,title:nr+'. '+o.name+' – Bilder zeigen',alt:o.name,zIndexOffset:o.id===karteOrt?800:0,riseOnHover:true});
         m.on('click',()=>ortWaehlen(o.id,false));m.addTo(pinEbene);return;
       }
       const orte=b.orte.filter(o=>!o.unterkunft),aktiv=b.orte.some(o=>o.id===karteOrt);
-      const icon=L.divIcon({className:'momente-pin momente-pin-buendel'+(aktiv?' aktiv':''),html:(orte.length||b.orte.length)+' Orte',iconSize:[64,28]});
+      const fotos=el('span','momente-pin-stapel');fotos.setAttribute('aria-hidden','true');
+      orte.slice(0,3).forEach(o=>{const t=titelbild(o.id);if(t)fotos.append(vorschauBild(t));});
+      innen.append(fotos,el('span','momente-pin-zahl',(orte.length||b.orte.length)+' Orte'));
+      const icon=L.divIcon({className:'momente-pin momente-pin-buendel'+(aktiv?' aktiv':''),html:innen,iconSize:[104,40]});
       const titel=(orte.length?orte.map(o=>nummern[o.id]+'. '+o.name).join(', '):'Unterkünfte')+' – heranzoomen';
-      const mitte=karte.layerPointToLatLng(b.p);
-      const m=L.marker(mitte,{icon,title:titel,alt:titel,zIndexOffset:500});
-      m.on('click',()=>karte.fitBounds(L.latLngBounds(b.orte.map(o=>[o.lat,o.lon])),{padding:[60,60],maxZoom:Math.max(karte.getZoom()+2,15)}));
+      const m=L.marker(karte.layerPointToLatLng(b.p),{icon,title:titel,alt:titel,zIndexOffset:500});
+      m.on('click',()=>{tourStoppen();const g=L.latLngBounds(b.orte.map(o=>[o.lat,o.lon])),opt={padding:[60,60],maxZoom:Math.max(karte.getZoom()+2,15)};
+        if(ruhig())karte.fitBounds(g,opt);else karte.flyToBounds(g,{...opt,duration:FLUG_S});});
       m.addTo(pinEbene);
     });
   }
-  function ortWaehlen(ortId,zoomen=true){
-    karteOrt=ortId;karteZeichnen(false);
-    const reise=archive.karten.find(r=>r.id===karteReise),o=reise&&reise.orte.find(x=>x.id===ortId);
-    // Aus der Liste gewählt: auf den Ort zoomen, damit er nicht in einem Bündel verschwindet.
-    if(o&&karte){if(zoomen)karte.setView([o.lat,o.lon],Math.max(karte.getZoom(),14));else if(!karte.getBounds().contains([o.lat,o.lon]))karte.panTo([o.lat,o.lon]);}
+  // Ort wählen. zoomen: aus der Liste/Tour (Kamerafahrt auf den Ort), sonst nur nachführen.
+  function ortWaehlen(ortId,zoomen=true,ausTour=false){
+    if(!ausTour)tourStoppen();
+    const reise=(archive.karten||[]).find(r=>r.id===karteReise),o=reise&&reise.orte.find(x=>x.id===ortId);if(!o)return;
+    karteOrt=ortId;panelZeichnen(reise);
+    if(karte&&karte._loaded){
+      const ziel=[o.lat,o.lon],z=Math.max(karte.getZoom(),14);
+      if(zoomen){if(ruhig())karte.setView(ziel,z);else karte.flyTo(ziel,z,{duration:FLUG_S});}
+      else if(!karte.getBounds().pad(-.1).contains(ziel)){if(ruhig())karte.panTo(ziel,{animate:false});else karte.panTo(ziel);}
+      pinsZeichnen();
+    }
+    if(ausTour)return;
     const panel=document.getElementById('momente-karte-panel');
-    const ziel=panel.querySelector('.momente-karte-folien button')||panel.querySelector('button');if(ziel)ziel.focus({preventScroll:true});
+    const fokus=panel.querySelector('.momente-karte-folien button')||panel.querySelector('button');if(fokus)fokus.focus({preventScroll:true});
+    const kopf=panel.querySelector('.momente-karte-nav');
+    if(kopf&&kopf.getBoundingClientRect().bottom>innerHeight-40)karteInsBild();
   }
-  // Video-Vorschaubilder: je Video ein Standbild ins Canvas kopieren und das Video sofort freigeben.
+  // Telefon: Das Panel liegt unter der Karte. So weit scrollen, dass die Karte oben anliegt (unter der festen
+  // Kopfleiste) – dann sind Karte und erste Bilder zugleich zu sehen.
+  function karteInsBild(){
+    const flaeche=document.getElementById('momente-karte-flaeche');if(!flaeche||!window.matchMedia('(max-width:900px)').matches)return;
+    const leiste=document.querySelector('body > nav'),oben=(leiste?leiste.getBoundingClientRect().bottom:0)+8;
+    const d=flaeche.getBoundingClientRect().top-oben;if(Math.abs(d)>4)window.scrollTo({top:scrollY+d,behavior:ruhig()?'auto':'smooth'});
+  }
+  // ── Reise abspielen: Ort für Ort mit Kamerafahrt; jede eigene Eingabe hält an. ──
+  function tourStarten(reise,ab=0){
+    tourStoppen();const orte=nichtUnterkunft(reise);if(!orte.length)return;
+    tour={reise:reise.id,n:ab,uhr:0};karteInsBild();
+    const schritt=()=>{
+      if(!tour)return;
+      if(tour.n>=orte.length){tourStoppen();karteOrt=null;reiseOeffnen(reise.id);return;}
+      ortWaehlen(orte[tour.n].id,true,true);tour.n++;tour.uhr=setTimeout(schritt,TOUR_MS);
+    };
+    schritt();
+  }
+  function tourStoppen(){
+    if(!tour)return;clearTimeout(tour.uhr);tour=null;
+    const panel=document.getElementById('momente-karte-panel');if(!panel)return;
+    panel.querySelectorAll('.momente-karte-tourleiste').forEach(n=>n.remove());
+    panel.querySelectorAll('.momente-karte-tour').forEach(b=>{b.textContent='▶ Reise abspielen';b.setAttribute('aria-pressed','false');});
+  }
+  // Video-Vorschaubilder ohne vorberechnetes Bild: je Video ein Standbild ins Canvas kopieren und das Video sofort freigeben.
   // Sonst hält Chrome pro Video eine Verbindung offen (max. 6 je Server) und weitere Vorschaubilder warten.
   const standbildWarte=[];let standbildAktiv=0;
   function standbildAnfordern(canvas,src){standbildWarte.push({canvas,src});setTimeout(standbildWeiter);}   // erst nach dem Einhängen ins Panel
@@ -495,23 +614,54 @@
   }
   function panelZeichnen(reise){
     const panel=document.getElementById('momente-karte-panel');panel.replaceChildren();
-    const o=karteOrt&&reise.orte.find(x=>x.id===karteOrt);
+    const o=karteOrt&&reise.orte.find(x=>x.id===karteOrt),nummern=nummernVon(reise),folge=nichtUnterkunft(reise);
+    panel.classList.toggle('ist-ort',Boolean(o));
+    panel.onkeydown=null;
     if(!o){
-      // Ohne Auswahl: Ortsliste in Reihenfolge – zugleich die Tastatur-Alternative zu den Punkten.
-      panel.append(el('h3','',reise.titel),el('p','momente-karte-tipp','Punkt oder Ort wählen, um die Bilder dazu zu sehen.'));
-      const liste=el('ol','momente-karte-liste');let nummer=0;
+      // Ohne Auswahl: Orte in Reihenfolge – zugleich die Tastatur-Alternative zu den Punkten.
+      // Auf dem Telefon als waagrechte Bildleiste direkt unter der Karte (css/momente.css).
+      const kopf=el('div','momente-karte-kopf'),tb=el('button','momente-karte-tour',tour?'■ Anhalten':'▶ Reise abspielen');
+      tb.type='button';tb.setAttribute('aria-pressed',String(Boolean(tour)));tb.onclick=()=>{if(tour)tourStoppen();else tourStarten(reise);};
+      kopf.append(el('h3','',reise.titel),tb);
+      const bilder=folge.reduce((n,x)=>n+bilderAm(x.id),0);
+      panel.append(kopf,el('p','momente-karte-tipp',folge.length+' Orte · '+bilder+' Bilder, in der Reihenfolge des ersten Besuchs. Foto antippen – hier oder auf der Karte.'));
+      const liste=el('ol','momente-karte-liste momente-karte-orte');
       reise.orte.forEach(x=>{
-        const li=el('li'),b=el('button');b.type='button';
-        const anzahl=folienAm(x.id).reduce((n,g)=>n+g.folien.length,0);
-        b.append(el('span','momente-karte-nr'+(x.unterkunft?' momente-karte-haus':''),x.unterkunft?'🏠':String(++nummer)),el('span','',x.unterkunft?'Unterkunft':x.name));
-        if(!x.unterkunft)b.append(el('small','',anzahl===1?'1 Bild':anzahl+' Bilder'));
+        const li=el('li',x.unterkunft?'ist-unterkunft':''),b=el('button');b.type='button';b.dataset.ort=x.id;
+        if(x.unterkunft)b.append(el('span','momente-karte-nr momente-karte-haus','🏠'),el('span','momente-karte-name','Unterkunft'));
+        else{
+          const bild=el('span','momente-karte-daumen'),t=titelbild(x.id);if(t)bild.append(vorschauBild(t));bild.append(el('b','',String(nummern[x.id])));
+          const anzahl=bilderAm(x.id);
+          b.append(bild,el('span','momente-karte-name',x.name),el('small','',anzahl===1?'1 Bild':anzahl+' Bilder'));
+        }
         b.onclick=()=>ortWaehlen(x.id);li.append(b);liste.append(li);
       });
       panel.append(liste);return;
     }
-    const zurueck=el('button','momente-karte-zurueck','← Alle Orte');zurueck.type='button';
-    zurueck.onclick=()=>{const alt=karteOrt;karteOrt=null;karteZeichnen(false);const b=[...document.querySelectorAll('.momente-karte-liste button')].find((_,n)=>reise.orte[n].id===alt);if(b)b.focus({preventScroll:true});};
-    panel.append(zurueck,el('h3','',o.unterkunft?'🏠 Unterkunft':o.name));
+    // Ortsansicht: Navigation (zurück, vorheriger/nächster Ort), dann die Bilder nach Status.
+    const nav=el('div','momente-karte-nav'),zurueck=el('button','momente-karte-zurueck','← Alle Orte');zurueck.type='button';
+    zurueck.onclick=()=>{const alt=karteOrt;tourStoppen();karteOrt=null;panelZeichnen(reise);pinsZeichnen();
+      const b=panel.querySelector('[data-ort="'+alt+'"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'center'});}};
+    nav.append(zurueck);
+    const pos=folge.indexOf(o);
+    const gehe=d=>{const z=folge[pos+d];if(z)ortWaehlen(z.id);};
+    if(pos>=0){
+      const schritt=el('span','momente-karte-schritt'),vor=el('button','','‹'),nach=el('button','','›');
+      vor.type=nach.type='button';vor.setAttribute('aria-label','Vorheriger Ort');nach.setAttribute('aria-label','Nächster Ort');
+      vor.disabled=pos===0;nach.disabled=pos===folge.length-1;vor.onclick=()=>gehe(-1);nach.onclick=()=>gehe(1);
+      schritt.append(vor,el('span','',(pos+1)+' / '+folge.length),nach);nav.append(schritt);
+      // Pfeiltasten im Panel blättern zwischen den Orten.
+      panel.onkeydown=e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowLeft'&&pos>0){e.preventDefault();gehe(-1);}if(e.key==='ArrowRight'&&pos<folge.length-1){e.preventDefault();gehe(1);}};
+    }
+    panel.append(nav);
+    if(tour&&tour.reise===reise.id){
+      const leiste=el('div','momente-karte-tourleiste'),stopp=el('button','momente-karte-tour','■ Anhalten');stopp.type='button';stopp.setAttribute('aria-pressed','true');
+      stopp.onclick=()=>tourStoppen();const balken=el('span','momente-karte-tourbalken');balken.style.setProperty('--dauer',TOUR_MS+'ms');
+      leiste.append(stopp,balken);panel.append(leiste);
+    }
+    const titel=el('h3','momente-karte-ortstitel');
+    if(o.unterkunft)titel.textContent='🏠 Unterkunft';else titel.append(el('span','momente-karte-nr',String(nummern[o.id])),el('span','',o.name));
+    panel.append(titel);
     if(o.ungefaehr)panel.append(el('p','momente-karte-tipp','Lage ungefähr – der Punkt ist geschätzt.'));
     if(o.unterkunft)return;   // Unterkünfte: nur Überschrift, keine Bilder
     folienAm(o.id).forEach(g=>{
@@ -520,11 +670,8 @@
       g.folien.forEach(n=>{
         const i=g.status.items[n],b=el('button');b.type='button';
         b.setAttribute('aria-label',g.status.title+', Bild '+(n+1)+' von '+g.status.items.length+(i.alt?': '+i.alt:''));
-        if(i.type==='video'){
-          const bild=el('canvas');bild.width=160;bild.height=160;bild.setAttribute('aria-hidden','true');
-          b.append(bild,el('span','momente-karte-play','▶'));standbildAnfordern(bild,i.src);
-        }else{const img=el('img');img.src=i.src;img.alt='';img.loading='lazy';b.append(img);}
-        b.onclick=()=>open(g.statusNr,b,n);reihe.append(b);
+        b.append(vorschauBild(i));if(i.type==='video')b.append(el('span','momente-karte-play','▶'));
+        b.onclick=()=>{tourStoppen();open(g.statusNr,b,n);};reihe.append(b);
       });
       panel.append(kopf,reihe);
     });

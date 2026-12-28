@@ -116,9 +116,10 @@
   .momente-viewer.momente-ohne-text .momente-caption{display:none}
   .momente-viewer.momente-ohne-text .momente-arrow{top:calc(32.5% - 1.5vw)}
 }
-/* ── Reisekarte (seit 23.12.2026) ───────────────────────────────────────────
+/* ── Reisekarte (seit 23.12.2026, überarbeitet 26.12.2026) ───────────────────
    Umschalter Status/Karte links, Musikknöpfe rechts in derselben Zeile.
-   Stellschrauben: Kartenhöhe (--karte-h), Punktgröße (iconSize in js/momente.js), Routenstrich (.momente-route). */
+   Stellschrauben: Kartenhöhe (--karte-h, Telefon im Block weiter unten), Fotopunkt 44 px (iconSize in js/momente.js),
+   Bildleiste auf dem Telefon (.momente-karte-orte li, 104 px), Routenstrich (.momente-route). */
 .momente-ansicht,.momente-reisen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}
 .momente-ansicht[hidden],.momente-karte[hidden],.momente-grid[hidden],.momente-hinweis[hidden]{display:none}
 .momente-ansicht>button,.momente-reisen>button{min-height:44px;padding:.45rem 1rem;font:inherit;font-size:.95rem;color:var(--text2);background:transparent;border:1px solid var(--border);border-radius:22px;cursor:pointer}
@@ -128,59 +129,104 @@
 .momente-ansicht>button:focus-visible,.momente-reisen>button:focus-visible,.momente-karte-panel button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .momente-karte{clear:both;--karte-h:min(72vh,720px)}
 .momente-karte-buehne{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:1rem;align-items:stretch}
-.momente-karte-flaeche{position:relative;z-index:0;isolation:isolate;height:var(--karte-h);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text2);display:flex;align-items:center;justify-content:center}
-.momente-karte-flaeche.leaflet-container{display:block}
+/* Eigener Stapelkontext: Leaflet-Ebenen (z-index 400–1000) bleiben unter dem Musik-Player. */
+.momente-karte-flaeche{position:relative;z-index:0;isolation:isolate;height:var(--karte-h);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text2);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -22px #000a}
+.momente-karte-flaeche.leaflet-container{display:block;min-height:0}   /* hebt die Telefonregel der Weltkarte auf (index.html: .leaflet-container{min-height:78dvh}) */
+/* Hinweis, wenn eine Geste die Karte nicht bewegt (ein Finger, Mausrad ohne Klick). */
+.momente-karte-hinweis{position:absolute;left:50%;top:50%;z-index:1001;transform:translate(-50%,-50%);max-width:80%;padding:.6rem 1rem;border-radius:22px;background:#000000c4;color:#fff;font:600 .9rem/1.3 var(--fb,system-ui);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.momente-karte-hinweis.sichtbar{opacity:1}
 .momente-karte-panel{height:var(--karte-h);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:1rem 1.1rem;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--r)}
 .momente-karte-panel h3{font-family:var(--fh);font-size:1.15rem;margin:.2rem 0 .4rem}
 .momente-karte-panel h4{font-size:.9rem;margin:1rem 0 .45rem;display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:baseline}
 .momente-karte-panel h4 small{color:var(--text2);font-weight:400}
-.momente-karte-tipp{color:var(--text2);font-size:.85rem;line-height:1.5;margin:0 0 .6rem}
+.momente-karte-tipp{color:var(--text2);font-size:.85rem;line-height:1.5;margin:0 0 .7rem}
+.momente-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem}
+.momente-karte-kopf h3{margin:.2rem 0}
+/* „Reise abspielen“: Ort für Ort mit Kamerafahrt. */
+.momente-karte-tour{min-height:40px;padding:.3rem 1rem;font:inherit;font-size:.85rem;font-weight:600;color:var(--auf-accent,#fff);background:var(--accent);border:1px solid var(--accent);border-radius:20px;cursor:pointer;white-space:nowrap}
+.momente-karte-tour[aria-pressed="true"]{color:var(--text);background:transparent}
+.momente-karte-tourleiste{display:flex;align-items:center;gap:.7rem;margin:.1rem 0 .5rem}
+.momente-karte-tourbalken{position:relative;flex:1;height:4px;border-radius:2px;background:var(--bg2);overflow:hidden}
+.momente-karte-tourbalken::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:momente-tour var(--dauer,4s) linear forwards}
+@keyframes momente-tour{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .momente-karte-liste{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .momente-karte-liste button{width:100%;min-height:44px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.35rem .5rem;font:inherit;font-size:.9rem;text-align:left;color:var(--text);background:transparent;border:0;border-radius:8px;cursor:pointer}
 .momente-karte-liste small{color:var(--text2);font-size:.75rem;white-space:nowrap}
 @media(hover:hover){.momente-karte-liste button:hover{background:var(--bg2)}}
-.momente-karte-nr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--auf-accent,#fff);font-size:.75rem;font-weight:700}
-.momente-karte-zurueck{min-height:44px;padding:.3rem .8rem;font:inherit;font-size:.85rem;color:var(--text2);background:transparent;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.momente-karte-nr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--auf-accent,#fff);font-size:.75rem;font-weight:700;flex:none}
+.momente-karte-nr.momente-karte-haus{background:transparent;color:var(--accent);font-size:1rem}
+/* Ortsliste mit Titelbild und Nummer */
+.momente-karte-orte button{grid-template-columns:48px minmax(0,1fr) auto;padding:.3rem .45rem}
+.momente-karte-orte .momente-karte-haus{justify-self:center}
+.momente-karte-orte .ist-unterkunft button{color:var(--text2);font-size:.85rem}
+.momente-karte-daumen{position:relative;display:block;width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--bg2)}
+.momente-karte-daumen img,.momente-karte-daumen canvas{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.momente-karte-daumen b{position:absolute;left:3px;top:3px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--accent);color:var(--auf-accent,#fff);font-size:.68rem;line-height:18px;text-align:center;box-shadow:0 1px 3px #0006}
+@media(hover:hover){.momente-karte-orte button:hover .momente-karte-daumen img{transform:scale(1.08)}}
+/* Ortsansicht */
+.momente-karte-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .5rem}
+.momente-karte-zurueck{min-height:40px;padding:.3rem .8rem;font:inherit;font-size:.85rem;color:var(--text2);background:transparent;border:1px solid var(--border);border-radius:20px;cursor:pointer}
+.momente-karte-schritt{display:flex;align-items:center;gap:.4rem;color:var(--text2);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.momente-karte-schritt button{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text);font:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+.momente-karte-schritt button:disabled{opacity:.35;cursor:default}
+@media(hover:hover){.momente-karte-zurueck:hover,.momente-karte-schritt button:not(:disabled):hover{border-color:var(--accent);color:var(--text)}}
+.momente-karte-ortstitel{display:flex;align-items:center;gap:.55rem}
 .momente-karte-folien{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .momente-karte-folien button{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg2);cursor:pointer}
 .momente-karte-folien img,.momente-karte-folien canvas{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .momente-karte-play{position:absolute;right:5px;bottom:5px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#000a;color:#fff;font-size:.7rem;padding-left:2px;box-sizing:border-box}
 @media(hover:hover){.momente-karte-folien button:hover{border-color:var(--accent)}.momente-karte-folien button:hover img,.momente-karte-folien button:hover canvas{transform:scale(1.05);transition:transform .25s}}
+.momente-karte-panel.ist-ort .momente-karte-folien button{animation:momente-auf .35s ease-out backwards}
+.momente-karte-panel.ist-ort .momente-karte-folien button:nth-child(2){animation-delay:.04s}
+.momente-karte-panel.ist-ort .momente-karte-folien button:nth-child(3){animation-delay:.08s}
+.momente-karte-panel.ist-ort .momente-karte-folien button:nth-child(n+4){animation-delay:.12s}
+@keyframes momente-auf{from{opacity:0;transform:translateY(6px)}}
+/* Übersicht: Reisen als Karten mit kleiner Fotocollage */
+.momente-karte-reiseliste{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:.6rem}
+.momente-karte-reise{width:100%;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:.8rem;padding:.6rem .7rem;font:inherit;text-align:left;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.momente-karte-reise-text strong{display:block;font-size:1rem}
+.momente-karte-reise-text small{color:var(--text2);font-size:.78rem}
+.momente-karte-collage{position:relative;display:block;width:104px;height:74px}
+.momente-karte-collage img,.momente-karte-collage canvas{position:absolute;width:50px;height:50px;object-fit:cover;border:3px solid #fff;border-radius:6px;box-shadow:0 2px 6px #0006;transition:transform .3s}
+.momente-karte-collage>:nth-child(1){left:0;top:14px;transform:rotate(-7deg)}
+.momente-karte-collage>:nth-child(2){left:26px;top:4px;transform:rotate(3deg);z-index:1}
+.momente-karte-collage>:nth-child(3){left:50px;top:16px;transform:rotate(9deg);z-index:2}
+@media(hover:hover){.momente-karte-reise:hover{border-color:var(--accent)}
+  .momente-karte-reise:hover .momente-karte-collage>:nth-child(1){transform:rotate(-12deg) translateX(-4px)}
+  .momente-karte-reise:hover .momente-karte-collage>:nth-child(3){transform:rotate(14deg) translateX(4px)}}
 .momente-karte-fuss{color:var(--text2);font-size:.78rem;line-height:1.5;margin:.7rem 0 0}
-/* Punkte: Nummer = Reihenfolge des ersten Besuchs; gestrichelt = Lage geschätzt; 🏠 = Unterkunft. */
-.momente-pin{display:grid!important;place-items:center;border-radius:50%;background:var(--accent);color:var(--auf-accent,#fff);border:2px solid #fff;box-shadow:0 1px 5px #0007;font:700 13px/1 var(--fm,system-ui);cursor:pointer;box-sizing:border-box}
-.momente-pin.momente-pin-ungefaehr{border-style:dashed}
-.momente-pin.momente-pin-haus{background:#fff;color:#000;font-size:14px;border-color:#888;opacity:.92}
-.momente-pin.aktiv{transform-origin:center;outline:3px solid var(--text);outline-offset:2px;z-index:1000!important}
-.momente-pin:focus-visible{outline:3px solid var(--text);outline-offset:2px}
-.momente-route{stroke:var(--accent);stroke-opacity:.85}
-.momente-route-rand{stroke:#fff;stroke-opacity:.8}
-@media(max-width:900px){
-  .momente-karte{--karte-h:min(58vh,520px)}
-  .momente-karte-buehne{grid-template-columns:minmax(0,1fr)}
-  .momente-karte-panel{height:auto;max-height:none;overflow:visible}
-}
-/* Verkleinerte 980-Pixel-Desktopansicht auf Telefonen: wie die Musikknöpfe mitskalieren, Karte über dem Panel. */
-@media(pointer:coarse) and (max-device-width:600px) and (min-width:601px) and (orientation:portrait){
-  .momente-ansicht>button,.momente-reisen>button{min-height:11vw;font-size:4vw;padding:0 4vw;border-radius:6vw}
-  .momente-karte{--karte-h:62vh}
-  .momente-karte-buehne{grid-template-columns:minmax(0,1fr)}
-  .momente-karte-panel{height:auto;overflow:visible;font-size:4vw}
-  .momente-karte-liste button{min-height:11vw;font-size:4vw;grid-template-columns:8vw minmax(0,1fr) auto}
-  .momente-karte-liste small{font-size:3.2vw}
-  .momente-karte-nr{width:7vw;height:7vw;font-size:3.4vw}
-  .momente-karte-folien{grid-template-columns:repeat(4,1fr)}
-  .momente-karte-zurueck{min-height:11vw;font-size:3.8vw}
-  .momente-karte-panel h3{font-size:5vw}.momente-karte-panel h4{font-size:4vw}
-  .momente-karte-tipp,.momente-karte-fuss{font-size:3.4vw}
-}
-/* Bündel: mehrere nahe Orte; Zahl = Anzahl Orte. */
-.momente-pin.momente-pin-buendel{border-radius:14px;background:#fff;color:#222;border:3px solid var(--accent);font-size:12px;white-space:nowrap;box-shadow:0 1px 6px #0007}
-.momente-karte-nr.momente-karte-haus{background:transparent;color:var(--accent);font-size:1rem}
+/* Fotopunkte: rundes Titelbild, Nummer = Reihenfolge des ersten Besuchs; gestrichelt = Lage geschätzt; 🏠 = Unterkunft.
+   Das äußere Element positioniert Leaflet per transform, deshalb trägt .momente-pin-innen Größe und Animation. */
+.momente-pin{display:grid!important;place-items:center;cursor:pointer}
+.momente-pin-innen{position:relative;display:grid;place-items:center;box-sizing:border-box;transition:transform .2s}
+.momente-pin-foto .momente-pin-innen{width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--accent);box-shadow:0 2px 8px #0009}
+.leaflet-container .leaflet-marker-pane .momente-pin-foto img,.momente-pin-foto canvas{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.momente-pin-foto b{position:absolute;right:-7px;bottom:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;background:var(--accent);color:var(--auf-accent,#fff);font:700 11px/16px var(--fm,system-ui);text-align:center}
+.momente-pin-foto.momente-pin-ungefaehr .momente-pin-innen{border-style:dashed}
+.momente-pin.aktiv .momente-pin-innen{transform:scale(1.32);box-shadow:0 0 0 3px var(--accent),0 6px 16px #000a}
+.momente-pin.aktiv .momente-pin-innen::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--accent);animation:momente-puls 1.6s ease-out infinite;pointer-events:none}
+@keyframes momente-puls{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}
+@media(hover:hover){.momente-pin-foto:hover .momente-pin-innen{transform:scale(1.15)}.momente-pin-foto.aktiv:hover .momente-pin-innen{transform:scale(1.32)}}
+.momente-pin:focus-visible{outline:none}
+.momente-pin:focus-visible .momente-pin-innen{outline:3px solid var(--text);outline-offset:3px}
+.momente-pin-haus .momente-pin-innen{width:26px;height:26px;border-radius:50%;background:#fff;color:#000;border:2px solid #888;font-size:14px;opacity:.92}
+.momente-pin-haus.aktiv .momente-pin-innen::after{display:none}
+/* Bündel: mehrere nahe Orte – kleiner Fotostapel und Anzahl; Klick zoomt hinein. */
+.momente-pin-buendel .momente-pin-innen{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:20px;background:#fff;color:#222;border:3px solid var(--accent);box-shadow:0 2px 8px #0008;font:700 12.5px/1 var(--fb,system-ui);white-space:nowrap}
+.momente-pin-stapel{display:flex}
+.leaflet-container .leaflet-marker-pane .momente-pin-stapel img,.momente-pin-stapel canvas{width:26px;height:26px;border-radius:50%;border:2px solid #fff;object-fit:cover;display:block;margin-left:-11px;box-shadow:0 0 0 1px #0002}
+.momente-pin-stapel>:first-child{margin-left:0}
+@media(hover:hover){.momente-pin-buendel:hover .momente-pin-innen{transform:scale(1.08)}}
+/* Beim Öffnen einer Reise: Punkte nacheinander „aufploppen“, nachdem die Route eingezeichnet ist. */
+.momente-karte-neu .momente-pin-innen{animation:momente-pin-auf .45s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i,0) * 40ms + .35s)}
+@keyframes momente-pin-auf{from{opacity:0;transform:scale(.2)}}
+.momente-route{stroke:var(--accent);stroke-opacity:.9}
+.momente-route-rand{stroke:#fff;stroke-opacity:.85}
 /* Übersicht „Alle Reisen“: Beschriftungen mittig auf dem Punkt (divIcon mit Größe 0). */
 .momente-etikett{overflow:visible}
 .momente-etikett>span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;border-radius:16px;box-shadow:0 1px 6px #0007;font:600 13px/1 var(--fb,system-ui)}
-.momente-etikett-reise>span{padding:8px 12px;background:var(--accent);color:var(--auf-accent,#fff);border:2px solid #fff;cursor:pointer}
+.momente-etikett-reise>span{padding:8px 12px;background:var(--accent);color:var(--auf-accent,#fff);border:2px solid #fff;cursor:pointer;transition:transform .2s}
+@media(hover:hover){.momente-etikett-reise:hover>span{transform:translate(-50%,-50%) scale(1.08)}}
 .momente-etikett-reise:focus-visible>span{outline:3px solid var(--text);outline-offset:2px}
 .momente-etikett-start::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#333;border:1px solid #fff}
 .momente-etikett-start>span{transform:translate(-50%,calc(-100% - 8px));padding:5px 9px;background:#fff;color:#333;border:1px solid #999;font-weight:500;font-size:12px}
@@ -189,4 +235,52 @@
 .momente-flugzeug>span{display:block;line-height:1}
 .momente-frueher{fill:#fff;fill-opacity:1;stroke:#555}
 .momente-karte-nr.momente-karte-frueher-nr{width:12px;height:12px;margin-left:7px;background:#fff;border:2px solid #777;box-sizing:border-box}
-@media(max-width:900px){.momente-karte.ist-uebersicht{--karte-h:min(58vh,100vw)}}
+@media(prefers-reduced-motion:reduce){
+  .momente-karte-neu .momente-pin-innen,.momente-karte-panel.ist-ort .momente-karte-folien button,.momente-pin.aktiv .momente-pin-innen::after,.momente-karte-tourbalken::after{animation:none}
+  .momente-pin-innen,.momente-karte-collage img,.momente-karte-daumen img{transition:none}
+}
+/* Telefon (und verkleinerte 980-Pixel-Desktopansicht auf Telefonen): Karte niedriger, Orte als waagrechte
+   Bildleiste direkt darunter, damit Karte und Bilder zugleich zu sehen sind. Ein Finger scrollt die Seite. */
+@media(max-width:900px),(pointer:coarse) and (max-device-width:600px) and (min-width:601px) and (orientation:portrait){
+  .momente-karte{--karte-h:min(46vh,400px)}
+  .momente-karte.ist-uebersicht{--karte-h:min(44vh,92vw)}
+  .momente-karte-buehne{grid-template-columns:minmax(0,1fr);gap:.75rem}
+  /* Reisen in einer waagrechten Zeile statt zweizeilig */
+  .momente-reisen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1rem;padding-right:1rem}
+  .momente-reisen>button{flex:none;white-space:nowrap}
+  .momente-karte-panel{height:auto;overflow:visible;padding:.85rem .9rem;display:flex;flex-direction:column}
+  /* Bildleiste direkt unter der Überschrift, Erklärung danach */
+  .momente-karte-panel:not(.ist-ort)>.momente-karte-tipp{order:2;margin:.5rem 0 0}
+  .momente-karte-orte{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:0 -.9rem;padding:2px .9rem 10px;scroll-padding:0 .9rem;scrollbar-width:thin}
+  .momente-karte-orte li{flex:0 0 104px;scroll-snap-align:start}
+  .momente-karte-orte .ist-unterkunft{display:none}
+  .momente-karte-orte button{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:0;padding:0;border-radius:12px}
+  .momente-karte-orte .momente-karte-daumen{width:104px;height:104px;border-radius:12px}
+  .momente-karte-orte .momente-karte-daumen b{left:6px;top:6px;min-width:22px;height:22px;line-height:22px;border-radius:11px;font-size:.75rem}
+  .momente-karte-orte .momente-karte-name{font-size:.82rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .momente-karte-orte small{font-size:.72rem}
+  .momente-karte-folien{grid-template-columns:repeat(3,1fr)}
+  .momente-karte-reiseliste{grid-template-columns:1fr 1fr}
+  .momente-karte-reise{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.4rem}
+}
+/* Verkleinerte 980-Pixel-Desktopansicht auf Telefonen: Größen in vw, wie die Musikknöpfe. */
+@media(pointer:coarse) and (max-device-width:600px) and (min-width:601px) and (orientation:portrait){
+  .momente-ansicht>button,.momente-reisen>button{min-height:11vw;font-size:4vw;padding:0 4vw;border-radius:6vw}
+  .momente-karte{--karte-h:46vh}
+  .momente-karte-panel{font-size:4vw}
+  .momente-karte-liste button{min-height:11vw;font-size:4vw;grid-template-columns:8vw minmax(0,1fr) auto}
+  .momente-karte-liste small{font-size:3.2vw}
+  .momente-karte-nr{width:7vw;height:7vw;font-size:3.4vw}
+  .momente-karte-orte li{flex-basis:26vw}
+  .momente-karte-orte .momente-karte-daumen{width:26vw;height:26vw}
+  .momente-karte-orte .momente-karte-daumen b{min-width:6vw;height:6vw;line-height:6vw;font-size:3.4vw;border-radius:3vw}
+  .momente-karte-orte .momente-karte-name{font-size:3.6vw}
+  .momente-karte-orte small{font-size:3.1vw}
+  .momente-karte-zurueck,.momente-karte-tour{min-height:11vw;font-size:3.8vw;padding:0 4vw;border-radius:6vw}
+  .momente-karte-schritt{font-size:3.6vw}
+  .momente-karte-schritt button{width:11vw;height:11vw;font-size:5.5vw}
+  .momente-karte-panel h3{font-size:5vw}.momente-karte-panel h4{font-size:4vw}
+  .momente-karte-tipp,.momente-karte-fuss{font-size:3.4vw}
+  .momente-karte-reise-text strong{font-size:4.2vw}.momente-karte-reise-text small{font-size:3.3vw}
+  .momente-karte-hinweis{font-size:4vw}
+}
