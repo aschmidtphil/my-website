@@ -5500,12 +5500,12 @@
     },
     "frueher": [
       {
-        "id": "athen-2015",
-        "name": "Athen",
-        "jahr": 2015,
-        "lat": 37.9838,
-        "lon": 23.7275,
-        "flug": true
+        "id": "paris-2014",
+        "name": "Paris",
+        "jahr": 2014,
+        "lat": 48.8566,
+        "lon": 2.3522,
+        "anreise": "Zug"
       },
       {
         "id": "australien-2015",
@@ -5514,7 +5514,34 @@
         "lat": -25.2744,
         "lon": 133.7751,
         "land": true,
-        "flug": true
+        "flug": true,
+        "anreise": "Flug"
+      },
+      {
+        "id": "athen-2015",
+        "name": "Athen",
+        "jahr": 2015,
+        "lat": 37.9838,
+        "lon": 23.7275,
+        "flug": true,
+        "anreise": "Flug"
+      },
+      {
+        "id": "lyon-2015",
+        "name": "Lyon",
+        "jahr": 2015,
+        "lat": 45.764,
+        "lon": 4.8357,
+        "flug": true,
+        "anreise": "Flug"
+      },
+      {
+        "id": "prag-2015",
+        "name": "Prag",
+        "jahr": 2015,
+        "lat": 50.0755,
+        "lon": 14.4378,
+        "anreise": "Zug"
       },
       {
         "id": "australien-2016",
@@ -5523,29 +5550,65 @@
         "lat": -25.2744,
         "lon": 133.7751,
         "land": true,
-        "flug": true
+        "flug": true,
+        "anreise": "Flug"
       },
       {
-        "id": "lyon-2015",
-        "name": "Lyon",
-        "jahr": 2015,
-        "lat": 45.764,
-        "lon": 4.8357,
-        "flug": true
+        "id": "zell-2017",
+        "name": "Zell am Harmersbach (Schwarzwald)",
+        "jahr": 2017,
+        "lat": 48.3486,
+        "lon": 8.0636,
+        "anreise": "Zug + Taxi"
       },
       {
-        "id": "prag-2015",
-        "name": "Prag",
-        "jahr": 2015,
-        "lat": 50.0755,
-        "lon": 14.4378
+        "id": "tambach-2018",
+        "name": "Tambach-Dietharz (Thüringen)",
+        "jahr": 2018,
+        "lat": 50.795,
+        "lon": 10.615,
+        "anreise": "Zug"
       },
       {
-        "id": "paris-2014",
-        "name": "Paris",
-        "jahr": 2014,
-        "lat": 48.8566,
-        "lon": 2.3522
+        "id": "schmallenberg-2020",
+        "name": "Schmallenberg (Sauerland)",
+        "jahr": 2020,
+        "lat": 51.1544,
+        "lon": 8.2839,
+        "anreise": "Auto"
+      },
+      {
+        "id": "herscheid-2021",
+        "name": "Herscheid (Sauerland)",
+        "jahr": 2021,
+        "lat": 51.179,
+        "lon": 7.743,
+        "anreise": "Auto"
+      },
+      {
+        "id": "eppenbrunn-2022",
+        "name": "Eppenbrunn (Pfälzerwald)",
+        "jahr": 2022,
+        "lat": 49.117,
+        "lon": 7.564,
+        "anreise": "Auto"
+      },
+      {
+        "id": "kinheim-2023",
+        "name": "Kinheim (Mosel)",
+        "jahr": 2023,
+        "lat": 49.9667,
+        "lon": 7.045,
+        "anreise": "Auto"
+      },
+      {
+        "id": "dubrovnik-2024",
+        "name": "Dubrovnik",
+        "jahr": 2024,
+        "lat": 42.6507,
+        "lon": 18.0944,
+        "flug": true,
+        "anreise": "Flug"
       }
     ]
   }

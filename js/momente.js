@@ -463,11 +463,12 @@
     karteEbene=L.layerGroup().addTo(karte);
     // Gleicher Ort, mehrere Jahre (Australien 2015 und 2016): ein Punkt, eine Linie, Jahre im Tooltip.
     const punkte=new Map();
-    frueher.forEach(f=>{const k=f.lat+','+f.lon,p=punkte.get(k)||{f,jahre:[],flug:false};p.jahre.push(f.jahr);p.flug=p.flug||f.flug===true;punkte.set(k,p);});
-    punkte.forEach(({f,jahre,flug})=>{
+    frueher.forEach(f=>{const k=f.lat+','+f.lon,p=punkte.get(k)||{f,jahre:[],flug:false,anreise:new Set()};p.jahre.push(f.jahr);p.flug=p.flug||f.flug===true;
+      if(typeof f.anreise==='string'&&f.anreise)p.anreise.add(f.anreise);punkte.set(k,p);});
+    punkte.forEach(({f,jahre,flug,anreise})=>{
       // Geflogen (Angabe von Alexander): dünne Linie ohne Flugzeug, damit die Reisen mit Bildern vorn bleiben.
       if(flug)L.polyline(bogen(start,[f.lat,f.lon]),{className:'momente-flug momente-flug-frueher',weight:1.5,dashArray:'3 6',interactive:false}).addTo(karteEbene);
-      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(f.name+' · '+jahre.sort().join(', '),{direction:'top',offset:[0,-6]})
+      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(escapeText(f.name+' · '+jahre.sort().join(', ')+(anreise.size?' · '+[...anreise].join(' / '):'')),{direction:'top',offset:[0,-6]})
         .on('click',e=>e.target.openTooltip()).addTo(karteEbene);
     });
     reisen.forEach(r=>{
@@ -509,12 +510,12 @@
     panel.append(liste);
     const frueher=[...(u.frueher||[])].sort((a,b)=>b.jahr-a.jahr||a.name.localeCompare(b.name,'de'));
     if(!frueher.length)return;
-    panel.append(el('h4','','Frühere Reisen'),el('p','momente-karte-tipp','Nur Ort und Jahr, ohne Bilder.'));
+    panel.append(el('h4','','Frühere Reisen'),el('p','momente-karte-tipp','Ort, Jahr und Anreise, ohne Bilder.'));
     const fl=el('ul','momente-karte-liste');
     frueher.forEach(f=>{
       const li=el('li'),b=el('button');b.type='button';
-      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name),el('small','',String(f.jahr)));
-      b.onclick=()=>{if(!karte)return;const z=f.land?4:10;
+      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name),el('small','',f.jahr+(typeof f.anreise==='string'&&f.anreise?' · '+f.anreise:'')));
+      b.onclick=()=>{if(!karte)return;const z=f.land?4:f.region?7:10;   // Land / Region (Ort unbekannt) / Ort
         const tip=()=>karteEbene&&karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});
         if(ruhig()){karte.setView([f.lat,f.lon],z);tip();}else{karte.once('moveend',tip);karte.flyTo([f.lat,f.lon],z,{duration:FLUG_S+.3});}};
       li.append(b);fl.append(li);
