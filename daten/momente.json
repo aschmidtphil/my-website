@@ -2532,8 +2532,7 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 32.8
-          },
-          "ort": "jp-philosophenweg"
+          }
         },
         {
           "type": "image",
@@ -2620,8 +2619,7 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 40
-          },
-          "ort": "jp-kamo"
+          }
         },
         {
           "type": "video",
@@ -2636,8 +2634,7 @@
             "matchMethod": "frame-comparison-and-visual-review",
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 41.5
-          },
-          "ort": "jp-nanzen"
+          }
         },
         {
           "type": "image",
@@ -2653,7 +2650,7 @@
             "sourceRecordingRef": "wa-20260915-212214",
             "sourceFrameSeconds": 43
           },
-          "alt": "Alexander liegt neben seinem Hund",
+          "alt": "Alexander liegt neben Anubis",
           "duration": 6
         }
       ]
@@ -4469,6 +4466,159 @@
       ]
     },
     {
+      "id": "dubrovnik-abschied-2025-09-27",
+      "title": "Speedboat, Höhlen und Abschied · 27. September 2025",
+      "publishedAt": "2025-09-27",
+      "description": "Lopud und der Sunj-Strand, Blue Cave, grüne Höhlen, 80s-Soundtrack und Abschied von Dubrovnik.",
+      "cover": "assets/momente/dubrovnik-abschied-2025-09-27/vorschau.webp",
+      "coverAlt": "Blue Cave: Leute klettern am Fels, um ins Wasser zu springen, davor ein Boot",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": true,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "video",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/01.mp4",
+          "text": "Lopud Island, Sunj-Strand 🏖️\nFeiner Sand, kristallklares Wasser, Fische und Sonne: alles glitzert ✨",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/02.webp",
+          "text": "Palmen sorgen bei mir immer für Urlaubsstimmung 🌴🏝️🥥",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Palmen und üppiges Grün auf Lopud",
+          "duration": 6
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/03.mp4",
+          "text": "Beim Tauchen jede Menge Fischschwärme gesehen, teils viele hundert Fische, dazu zwei Seesterne und viele schwarze Seeigel 🐠⭐️🦔",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/04.webp",
+          "text": "Blue Cave: von hier konnte man direkt ins Wasser springen 💦",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Blue Cave: Leute klettern am Fels, um ins Wasser zu springen, davor ein Boot",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/05.webp",
+          "text": "Mein Highlight: die 3. grüne Höhle (links), ca. 50 m lang. Sie geht komplett durch den Fels, aber man muss teils tauchen & klettern. Echte Lara-Croft-/Indiana-Jones-Vibes. ✨\nHat sich bisschen angefühlt wie das Ladezeiten-Kaschieren in Games, wenn man sich seitlich an einer Wand entlangquetscht 😅🎮",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Steilküste mit drei dunklen Höhleneingängen, davor zwei Boote und Schwimmer",
+          "duration": 16.5
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/06.mp4",
+          "text": "Soundtrack: 80s Classics 🎶🕶️\nHat mich voll an GTA Vice City erinnert, ich freu mich aufs neue GTA!",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/07.webp",
+          "text": "Abschied von Dubrovnik",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Abendessen: überbackener Auflauf, Salat und ein Bier",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/08.webp",
+          "text": "Jesuitentreppe ✨",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Die Jesuitentreppe bei Nacht, von oben gesehen",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/dubrovnik-abschied-2025-09-27/09.webp",
+          "text": "🌃 🌉",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": true,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Dubrovnik bei Nacht: beleuchtete Häuser am Hang spiegeln sich im Hafenbecken",
+          "duration": 6
+        }
+      ]
+    },
+    {
       "id": "langes-wochenende-2025-06-11",
       "title": "Besuch am Grab von László Tengelyi",
       "publishedAt": "2025-06-11",
@@ -4996,7 +5146,7 @@
             "sourceFrameSeconds": 28,
             "matchMethod": "manual-review-after-local-search"
           },
-          "alt": "Weißer Hund auf einer weiten verschneiten Wiese",
+          "alt": "Weißes Pferd auf einer weiten verschneiten Wiese",
           "duration": 6
         },
         {
@@ -5505,7 +5655,39 @@
         "jahr": 2014,
         "lat": 48.8566,
         "lon": 2.3522,
-        "anreise": "Zug"
+        "anreise": "Zug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/paris-2014/01.webp",
+            "alt": "Notre-Dame, vom Seine-Schiff aus gesehen",
+            "text": "Notre-Dame, gesehen vom Seine-Schiff aus. Die Türme kennt man, aber vom Wasser aus wirken sie noch einmal ganz anders. ⛪🚢"
+          },
+          {
+            "src": "assets/momente/frueher/paris-2014/02.webp",
+            "alt": "Ausflugsschiff auf der Seine",
+            "text": "Auf der Seine ist ordentlich Betrieb: Ein Ausflugsschiff nach dem anderen gleitet unter den Brücken hindurch. 🌊🛳️"
+          },
+          {
+            "src": "assets/momente/frueher/paris-2014/03.webp",
+            "alt": "Venus von Milo im Louvre",
+            "text": "Die Venus von Milo im Louvre, natürlich mit Handys davor. Arme hat sie keine, Fans hat sie viele. 🗿📸"
+          },
+          {
+            "src": "assets/momente/frueher/paris-2014/04.webp",
+            "alt": "Prunksaal mit Kronleuchtern",
+            "text": "Prunk bis unter die Decke: Kronleuchter, Gold und roter Samt. Hier wohnt man nicht, hier staunt man. ✨👑"
+          },
+          {
+            "src": "assets/momente/frueher/paris-2014/05.webp",
+            "alt": "Gärten von Versailles mit Wasserbecken",
+            "text": "In den Gärten von Versailles ist alles wie mit dem Lineal gezogen: Hecken, Wege und Wasserbecken. 🌳⛲"
+          },
+          {
+            "src": "assets/momente/frueher/paris-2014/06.webp",
+            "alt": "Schloss Versailles hinter Blumenbeeten",
+            "text": "Schloss Versailles hinter bunten Blumenbeeten. Ein kleines bisschen größer als eine Ferienwohnung. 🏰🌸"
+          }
+        ]
       },
       {
         "id": "australien-2015",
@@ -5515,7 +5697,39 @@
         "lon": 133.7751,
         "land": true,
         "flug": true,
-        "anreise": "Flug"
+        "anreise": "Flug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/australien-2015/01.webp",
+            "alt": "Wombat im Gras",
+            "text": "Ein Wombat beim Grasen: rund, gemütlich und völlig unbeeindruckt von seinen Zuschauern. 🐾😄"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2015/02.webp",
+            "alt": "Bucht mit roten Granitfelsen vor Bergen",
+            "text": "Rote Granitfelsen, türkises Wasser und Berge dahinter: Diese Küste sieht aus wie gemalt. 🏞️💙"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2015/03.webp",
+            "alt": "Strand und Bucht von einer Anhöhe",
+            "text": "Von der Anhöhe aus geht der Blick weit über Strand und Bucht. 🏖️☀️"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2015/04.webp",
+            "alt": "Gelbhaubenkakadu",
+            "text": "Ein Gelbhaubenkakadu stolziert über den Boden, als gehöre ihm der ganze Platz. 🦜"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2015/05.webp",
+            "alt": "Wallaby",
+            "text": "Ein Wallaby! Kleiner als ein Känguru, aber mindestens genauso niedlich. 🦘💛"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2015/06.webp",
+            "alt": "Ausgewaschene Granitfelsen über der Küste",
+            "text": "Vom Wetter ausgewaschene Granitfelsen hoch über der Küste. Die Natur als Bildhauerin. 🪨🌊"
+          }
+        ]
       },
       {
         "id": "athen-2015",
@@ -5524,7 +5738,39 @@
         "lat": 37.9838,
         "lon": 23.7275,
         "flug": true,
-        "anreise": "Flug"
+        "anreise": "Flug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/athen-2015/01.webp",
+            "alt": "Akropolis über den Dächern",
+            "text": "Die Akropolis thront über den Dächern der Stadt. 🏛️☀️"
+          },
+          {
+            "src": "assets/momente/frueher/athen-2015/02.webp",
+            "alt": "Hephaistos-Tempel im Grünen, von oben",
+            "text": "Der Hephaistos-Tempel von oben, mitten im Grünen und erstaunlich gut erhalten. 🏛️🌳"
+          },
+          {
+            "src": "assets/momente/frueher/athen-2015/03.webp",
+            "alt": "Lykabettus über der Stadt",
+            "text": "Der Lykabettus ragt aus dem weißen Häusermeer von Athen. 🏙️⛰️"
+          },
+          {
+            "src": "assets/momente/frueher/athen-2015/04.webp",
+            "alt": "Antike Statue im Museum",
+            "text": "Eine antike Statue im Museum: Der Kopf ist verloren, der Faltenwurf geblieben. 🗿"
+          },
+          {
+            "src": "assets/momente/frueher/athen-2015/05.webp",
+            "alt": "Tempelreste in Delphi",
+            "text": "Tempelreste in Delphi, dahinter die Berge. Hier sprach einst das Orakel. 🏛️🔮"
+          },
+          {
+            "src": "assets/momente/frueher/athen-2015/06.webp",
+            "alt": "Ausgrabungen von Delphi vor den Bergen",
+            "text": "Die Ausgrabungen von Delphi liegen an einem steilen Hang, ringsum nur Berge. ⛰️🌿"
+          }
+        ]
       },
       {
         "id": "lyon-2015",
@@ -5533,7 +5779,29 @@
         "lat": 45.764,
         "lon": 4.8357,
         "flug": true,
-        "anreise": "Flug"
+        "anreise": "Flug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/lyon-2015/01.webp",
+            "alt": "Blick über Lyon",
+            "text": "Blick über Lyon: rote Dächer, so weit das Auge reicht. 🏘️"
+          },
+          {
+            "src": "assets/momente/frueher/lyon-2015/02.webp",
+            "alt": "Blick hinauf zur Basilika Notre-Dame de Fourvière",
+            "text": "Oben auf dem Hügel wacht die Basilika Notre-Dame de Fourvière über die Stadt. ⛪"
+          },
+          {
+            "src": "assets/momente/frueher/lyon-2015/03.webp",
+            "alt": "Seerosenblüten",
+            "text": "Seerosen in kräftigem Lila, ein kleiner Farbklecks zwischendurch. 🪷💜"
+          },
+          {
+            "src": "assets/momente/frueher/lyon-2015/04.webp",
+            "alt": "Antikes Theater am Hang",
+            "text": "Das antike römische Theater am Hang: Sitzreihen aus Stein, rund 2000 Jahre alt. 🏛️🎭"
+          }
+        ]
       },
       {
         "id": "prag-2015",
@@ -5541,7 +5809,39 @@
         "jahr": 2015,
         "lat": 50.0755,
         "lon": 14.4378,
-        "anreise": "Zug"
+        "anreise": "Reisebus",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/prag-2015/01.webp",
+            "alt": "Astronomische Uhr am Altstädter Rathaus",
+            "text": "Die Astronomische Uhr am Altstädter Rathaus. So viele Ringe und Zeiger, dass man fast ein Studium braucht, um sie zu lesen. 🕰️✨"
+          },
+          {
+            "src": "assets/momente/frueher/prag-2015/02.webp",
+            "alt": "Wehr in der Moldau",
+            "text": "Am Wehr in der Moldau rauscht und schäumt das Wasser. 🌊"
+          },
+          {
+            "src": "assets/momente/frueher/prag-2015/03.webp",
+            "alt": "Blick hinauf zur Prager Burg",
+            "text": "Blick hinauf zur Prager Burg mit den Türmen des Veitsdoms. 🏰"
+          },
+          {
+            "src": "assets/momente/frueher/prag-2015/04.webp",
+            "alt": "Barocker Kirchenraum",
+            "text": "Ein barocker Kirchenraum: Gold, Marmor und Deckenmalerei, wohin man auch schaut. ⛪✨"
+          },
+          {
+            "src": "assets/momente/frueher/prag-2015/05.webp",
+            "alt": "Veitsdom",
+            "text": "Der Veitsdom in seiner ganzen gotischen Wucht. Für ein Foto muss man ziemlich weit zurückgehen. ⛪📐"
+          },
+          {
+            "src": "assets/momente/frueher/prag-2015/06.webp",
+            "alt": "Blick über die Dächer",
+            "text": "Blick über die Dächer von Prag unter Winterwolken. 🏘️☁️"
+          }
+        ]
       },
       {
         "id": "australien-2016",
@@ -5551,7 +5851,39 @@
         "lon": 133.7751,
         "land": true,
         "flug": true,
-        "anreise": "Flug"
+        "anreise": "Flug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/australien-2016/01.webp",
+            "alt": "Buckelwale im türkisen Meer",
+            "text": "Buckelwale im türkisen Meer, aus nächster Nähe ein unvergesslicher Anblick! 🐋💙"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2016/02.webp",
+            "alt": "Kookaburra auf einem Ast",
+            "text": "Ein Kookaburra auf dem Ast. Er sieht aus, als würde er gleich loslachen. 🐦😄"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2016/03.webp",
+            "alt": "Bach zwischen Felsen im Wald",
+            "text": "Ein Bach plätschert zwischen den Felsen durch den Wald. 💦🌿"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2016/04.webp",
+            "alt": "Sonnenuntergang am Meer",
+            "text": "Sonnenuntergang am Meer, der Himmel brennt in Orange und Rot. 🌅"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2016/05.webp",
+            "alt": "Strand mit Inseln am Horizont",
+            "text": "Strand, Wellen und Inseln am Horizont. Fast zu schön, um echt zu sein. 🏝️"
+          },
+          {
+            "src": "assets/momente/frueher/australien-2016/06.webp",
+            "alt": "Kasuar auf einem Campingplatz",
+            "text": "Ein Kasuar! Er steht zwar auf einer Wiese, eigentlich aber mitten auf dem Campingplatz, rundherum stehen Campingwagen. Seine Füße sehen aus wie die eines Velociraptors. 🦖🚐"
+          }
+        ]
       },
       {
         "id": "zell-2017",
@@ -5559,7 +5891,39 @@
         "jahr": 2017,
         "lat": 48.3486,
         "lon": 8.0636,
-        "anreise": "Zug + Taxi"
+        "anreise": "Zug + Taxi",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/zell-2017/01.webp",
+            "alt": "Kuh auf der Weide",
+            "text": "Eine neugierige Kuh auf der Weide schaut, wer da vorbeikommt. 🐄"
+          },
+          {
+            "src": "assets/momente/frueher/zell-2017/02.webp",
+            "alt": "Tal mit Wäldern und Wiesen",
+            "text": "Ein Tal voller Wälder und Wiesen, typisch Schwarzwald. 🌲🏡"
+          },
+          {
+            "src": "assets/momente/frueher/zell-2017/03.webp",
+            "alt": "Anubis im Gras",
+            "text": "Anubis macht Pause im Gras. 🐕💤"
+          },
+          {
+            "src": "assets/momente/frueher/zell-2017/04.webp",
+            "alt": "Fliegenpilze im Wald",
+            "text": "Fliegenpilze im Wald: schön anzusehen, aber besser nicht pflücken. 🍄"
+          },
+          {
+            "src": "assets/momente/frueher/zell-2017/05.webp",
+            "alt": "Blick auf den Ort im Tal",
+            "text": "Blick hinunter auf den Ort im Tal. 🏘️"
+          },
+          {
+            "src": "assets/momente/frueher/zell-2017/06.webp",
+            "alt": "Grüne Hügel im Schwarzwald",
+            "text": "Grüne Hügel, so weit man schaut. Der Schwarzwald von seiner schönsten Seite. 🌄"
+          }
+        ]
       },
       {
         "id": "tambach-2018",
@@ -5567,7 +5931,39 @@
         "jahr": 2018,
         "lat": 50.795,
         "lon": 10.615,
-        "anreise": "Zug"
+        "anreise": "Zug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/tambach-2018/01.webp",
+            "alt": "Talsperre zwischen bewaldeten Hängen",
+            "text": "Eine Talsperre zwischen bewaldeten Hängen. Thüringer Wald pur! 🌲💧"
+          },
+          {
+            "src": "assets/momente/frueher/tambach-2018/02.webp",
+            "alt": "Felsturm über dem Wald",
+            "text": "Ein Felsturm ragt über den Wald. Ein Stück weiter hat ein freundlicher Mann gegrillt, und Anubis hat sich eine Thüringer Bratwurst gratis abgestaubt. 🌭🐕"
+          },
+          {
+            "src": "assets/momente/frueher/tambach-2018/03.webp",
+            "alt": "Waldsee",
+            "text": "Ein stiller Waldsee zwischen Fichten. 🌲🏞️"
+          },
+          {
+            "src": "assets/momente/frueher/tambach-2018/04.webp",
+            "alt": "Saurier-Skulptur auf einem Felsen",
+            "text": "Eine Saurier-Skulptur auf einem Felsen. Hier lebten offenbar einmal ganz andere Bewohner. 🦎"
+          },
+          {
+            "src": "assets/momente/frueher/tambach-2018/05.webp",
+            "alt": "Weißes Pferd auf der Weide",
+            "text": "Ein weißes Pferd grast in aller Ruhe. 🐴"
+          },
+          {
+            "src": "assets/momente/frueher/tambach-2018/06.webp",
+            "alt": "See vor herbstlichem Wald",
+            "text": "Der See vor dem Wald, die ersten Blätter färben sich schon. 🍂"
+          }
+        ]
       },
       {
         "id": "schmallenberg-2020",
@@ -5575,7 +5971,19 @@
         "jahr": 2020,
         "lat": 51.1544,
         "lon": 8.2839,
-        "anreise": "Auto"
+        "anreise": "Auto",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/schmallenberg-2020/01.webp",
+            "alt": "Yaks mit Jungtier auf der Weide",
+            "text": "Yaks im Sauerland! Ganz schön zottelig, und mit dabei ein weißes Jungtier. 🐃"
+          },
+          {
+            "src": "assets/momente/frueher/schmallenberg-2020/02.webp",
+            "alt": "Yak am Bach",
+            "text": "Ein Yak am Bach. Die Hörner sind beeindruckend. 🐃💧"
+          }
+        ]
       },
       {
         "id": "herscheid-2021",
@@ -5583,7 +5991,34 @@
         "jahr": 2021,
         "lat": 51.179,
         "lon": 7.743,
-        "anreise": "Auto"
+        "anreise": "Auto",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/herscheid-2021/01.webp",
+            "alt": "See vor herbstlichem Wald",
+            "text": "Ein See vor herbstlichem Wald. 🍂🌊"
+          },
+          {
+            "src": "assets/momente/frueher/herscheid-2021/02.webp",
+            "alt": "Wolken spiegeln sich im See",
+            "text": "Das Wasser ist so glatt, dass sich die Wolken darin spiegeln. ☁️🪞"
+          },
+          {
+            "src": "assets/momente/frueher/herscheid-2021/03.webp",
+            "alt": "Abendstimmung am See",
+            "text": "Abendstimmung am See: die Hügel werden zu Silhouetten. 🌆"
+          },
+          {
+            "src": "assets/momente/frueher/herscheid-2021/04.webp",
+            "alt": "Anubis auf einem Kieshügel",
+            "text": "Anubis auf einem Kieshügel, ganz der König des Berges. 👑🐕"
+          },
+          {
+            "src": "assets/momente/frueher/herscheid-2021/05.webp",
+            "alt": "Weite Hügellandschaft",
+            "text": "Weite Hügellandschaft unter blauem Himmel. Das Sauerland eben. ☀️🌳"
+          }
+        ]
       },
       {
         "id": "eppenbrunn-2022",
@@ -5591,7 +6026,39 @@
         "jahr": 2022,
         "lat": 49.117,
         "lon": 7.564,
-        "anreise": "Auto"
+        "anreise": "Auto",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/01.webp",
+            "alt": "Blick über den Pfälzerwald",
+            "text": "Blick über den Pfälzerwald: Bäume, so weit das Auge reicht. 🌲"
+          },
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/02.webp",
+            "alt": "Anubis auf einem Felsen",
+            "text": "Anubis posiert auf einem Felsen. 🐕🪨"
+          },
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/03.webp",
+            "alt": "Roter Fels zwischen Bäumen",
+            "text": "Roter Sandstein leuchtet zwischen den Bäumen. 🧡🌳"
+          },
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/04.webp",
+            "alt": "Pilzfelsen aus rotem Sandstein",
+            "text": "Ein Pilzfelsen aus rotem Sandstein. Wind und Wetter haben ganze Arbeit geleistet. 🍄🪨"
+          },
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/05.webp",
+            "alt": "Sandsteinfelsen im Wald",
+            "text": "Ausgewaschene Sandsteinfelsen mitten im Wald. 🪨"
+          },
+          {
+            "src": "assets/momente/frueher/eppenbrunn-2022/06.webp",
+            "alt": "Wiese und Wald unter Wolken",
+            "text": "Wiese und Wald unter dunklen Wolken. ⛅"
+          }
+        ]
       },
       {
         "id": "kinheim-2023",
@@ -5599,12 +6066,85 @@
         "jahr": 2023,
         "lat": 49.9667,
         "lon": 7.045,
-        "anreise": "Auto"
+        "anreise": "Auto",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/kinheim-2023/01.webp",
+            "alt": "Die Mosel in der Sonne",
+            "text": "Die Mosel glitzert in der Sonne. ✨🌊"
+          },
+          {
+            "src": "assets/momente/frueher/kinheim-2023/02.webp",
+            "alt": "Mosel mit Weinbergen",
+            "text": "Die Mosel mit Weinbergen an den Hängen. 🍇"
+          },
+          {
+            "src": "assets/momente/frueher/kinheim-2023/03.webp",
+            "alt": "Moselschleife im Abendlicht",
+            "text": "Die Moselschleife im Abendlicht. 🌄"
+          },
+          {
+            "src": "assets/momente/frueher/kinheim-2023/04.webp",
+            "alt": "Reife Trauben am Rebstock",
+            "text": "Reife Trauben am Rebstock, bald ist Lese. 🍇"
+          },
+          {
+            "src": "assets/momente/frueher/kinheim-2023/05.webp",
+            "alt": "Reihen im Weinberg",
+            "text": "Zwischen den Reihen im Weinberg. 🍷"
+          },
+          {
+            "src": "assets/momente/frueher/kinheim-2023/06.webp",
+            "alt": "Moselschleife mit Schiff",
+            "text": "Die Moselschleife von oben, unten zieht ein Schiff vorbei. 🚢"
+          }
+        ]
       },
       {
         "id": "dubrovnik-2024",
         "name": "Dubrovnik",
         "jahr": 2024,
+        "lat": 42.6507,
+        "lon": 18.0944,
+        "flug": true,
+        "anreise": "Flug",
+        "bilder": [
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/01.webp",
+            "alt": "Felsküste zwischen Kiefern",
+            "text": "Felsküste zwischen Kiefern, dahinter das tiefblaue Meer. 🌲🌊"
+          },
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/02.webp",
+            "alt": "Stadtmauer und Felsenbucht",
+            "text": "Die Stadtmauer von Dubrovnik über einer Felsenbucht mit türkisem Wasser. 🏰💙"
+          },
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/03.webp",
+            "alt": "Altstadt und die Insel Lokrum",
+            "text": "Die Altstadt mit ihren roten Dächern, davor die Insel Lokrum. 🏝️"
+          },
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/04.webp",
+            "alt": "Insel vor der Küste, von oben",
+            "text": "Hoch über der Stadt: Die Insel liegt wie hingetupft im Meer. ⛰️🌊"
+          },
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/05.webp",
+            "alt": "Katze auf einem Kanaldeckel",
+            "text": "Eine Katze hat es sich auf einem Kanaldeckel bequem gemacht. 🐈"
+          },
+          {
+            "src": "assets/momente/frueher/dubrovnik-2024/06.webp",
+            "alt": "Ruhige Bucht bei der Bootsfahrt",
+            "text": "Eine ruhige Bucht während der Bootsfahrt. ⛵"
+          }
+        ]
+      },
+      {
+        "id": "dubrovnik-2025",
+        "name": "Dubrovnik",
+        "jahr": 2025,
         "lat": 42.6507,
         "lon": 18.0944,
         "flug": true,

@@ -1,14 +1,14 @@
 /* Statisches Statusarchiv: keine externen Dienste, keine Metadaten-Auswertung. */
 (function(){
   'use strict';
-  let archive, dialog, media, frame, statusIndex=0, itemIndex=0, elapsed=0, last=0;
+  let archive, folge=[], dialog, media, frame, statusIndex=0, itemIndex=0, elapsed=0, last=0;
   let paused=false, ready=false, muted=true, opener, previousOverflow, generation=0;
   // Telefon-Hochformat (seit 16.11.2026): Folien ohne Text bekommen die Klasse momente-ohne-text;
   // das Medium nutzt dann die ganze Fläche (Regeln in css/momente.css).
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const date=s=>new Intl.DateTimeFormat('de-DE',{dateStyle:'long',timeZone:'UTC'}).format(new Date(s));
-  const item=()=>archive.statuses[statusIndex].items[itemIndex];
+  const item=()=>folge[statusIndex].items[itemIndex];
   // Eine Audioinstanz; der Nutzerwunsch bleibt unabhängig von Videounterbrechungen.
   const music=new Audio();music.preload='none';music.volume=.3;
   const songs=(window.MOMENTE_SONGS||[]).filter(s=>s.title&&typeof s.src==='string'&&/^assets\/audio\/momente\/[\w./-]+\.mp3$/.test(s.src)&&!s.src.includes('..'));
@@ -162,6 +162,8 @@
       if(data.reiseuebersicht!==undefined){
         const u=data.reiseuebersicht,ok=p=>p&&typeof p.name==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;
         if(!data.karten||!ok(u.start)||(u.frueher!==undefined&&(!Array.isArray(u.frueher)||!u.frueher.every(f=>ok(f)&&Number.isInteger(f.jahr)))))throw Error('Ungültige Reiseübersicht');
+        // Bilder früherer Reisen sind Zusatz: nur lokale Pfade unter assets/momente/frueher/, sonst weglassen.
+        (u.frueher||[]).forEach(f=>{if(f.bilder!==undefined&&!(Array.isArray(f.bilder)&&f.bilder.length&&f.bilder.every(b=>b&&typeof b.src==='string'&&/^assets\/momente\/frueher\/[\w-]+\/[\w-]+\.webp$/.test(b.src)&&typeof b.alt==='string'&&(b.text===undefined||typeof b.text==='string'))))delete f.bilder;});
       }
     }catch(e){console.warn('Momente-Karte:',e.message);delete data.karten;delete data.reiseuebersicht;}
     return data;
@@ -199,8 +201,9 @@
       karteEinrichten();
     }catch(e){message.textContent='Das Archiv konnte nicht geladen werden. Bitte daten/momente.json prüfen und die Datenspiegel mit scripts/spiegel-synchronisieren.py aktualisieren.';console.warn('Momente:',e.message);}
   }
-  function open(index,card,startItem=0){
-    if(dialog)close();opener=card;statusIndex=index;itemIndex=startItem;paused=reduced.matches;
+  // liste: Folge, durch die der Viewer blättert – sonst alle Statusmeldungen, bei früheren Reisen nur deren Bilder.
+  function open(index,card,startItem=0,liste=archive.statuses){
+    if(dialog)close();folge=liste;opener=card;statusIndex=index;itemIndex=startItem;paused=reduced.matches;
     dialog=el('dialog','momente-viewer');dialog.setAttribute('aria-label','Momente – Status-Viewer');
     dialog.innerHTML='<div class="momente-shell"><div class="momente-progress" aria-hidden="true"></div><div class="momente-toolbar"><div class="momente-heading" aria-live="polite"></div><button type="button" data-action="close" title="Viewer schließen" aria-label="Viewer schließen">✕</button></div><div class="momente-stage"><button type="button" class="momente-arrow momente-prev" data-action="prev" aria-label="Vorheriges Element">‹</button><button type="button" class="momente-arrow momente-next" data-action="next" aria-label="Nächstes Element">›</button></div><div class="momente-caption" tabindex="0" aria-label="Bildunterschrift"></div><div id="momente-controls" role="group" aria-label="Medienwiedergabe"><button type="button" data-action="pause"></button><button type="button" data-action="sound"></button><button type="button" id="music-quick" data-music="quick">▶</button><button type="button" id="music-toggle" data-music="toggle" aria-controls="momente-music" aria-expanded="false" aria-label="Musikplayer öffnen" title="Musikplayer öffnen">♪</button></div><div class="momente-meta"></div><div class="momente-help">Links / rechts: wechseln · Leertaste: Pause · Escape: schließen</div></div>';
     // Bild und Text bilden gemeinsam den Lesebereich; der Text verdeckt keine Medien.
@@ -251,10 +254,10 @@
   }
   function show(){
     stopMedia();const token=++generation;elapsed=0;last=0;ready=false;
-    const s=archive.statuses[statusIndex],i=item(),stage=dialog.querySelector('.momente-stage');
+    const s=folge[statusIndex],i=item(),stage=dialog.querySelector('.momente-stage');
     stage.querySelectorAll('.momente-message').forEach(n=>n.remove());
     const progress=dialog.querySelector('.momente-progress');progress.replaceChildren();s.items.forEach((_,n)=>{const segment=el('div','momente-segment');segment.append(el('span'));if(n<itemIndex)segment.firstChild.style.width='100%';progress.append(segment);});
-    const heading=dialog.querySelector('.momente-heading');heading.replaceChildren(el('span','',s.title),el('small','',(s.demo?'DEMO · ':'')+date(s.publishedAt)+' · '+(itemIndex+1)+' / '+s.items.length));
+    const heading=dialog.querySelector('.momente-heading');heading.replaceChildren(el('span','',s.title),el('small','',(s.demo?'DEMO · ':'')+(s.zeitText||date(s.publishedAt))+' · '+(itemIndex+1)+' / '+s.items.length));
     const caption=dialog.querySelector('.momente-caption');setCaption(caption,i.text||'',i.externalOnly?null:i.externalUrl,i.externalLabel);caption.scrollTop=0;
     dialog.classList.toggle('momente-ohne-text',!caption.textContent.trim());
     dialog.querySelector('.momente-meta').textContent=[i.location,i.date?date(i.date):null,i.textIncomplete?'Text in der Bildschirmaufnahme abgeschnitten':null].filter(Boolean).join(' · ');
@@ -291,7 +294,7 @@
       dialog.querySelectorAll('.momente-segment span')[itemIndex].style.width=Math.min(100,fraction*100)+'%';if(item().type==='image'&&fraction>=1){step(1);return;}}
     frame=requestAnimationFrame(tick);
   }
-  function step(direction){itemIndex+=direction;if(itemIndex<0){if(statusIndex===0){itemIndex=0;show();return;}statusIndex--;itemIndex=archive.statuses[statusIndex].items.length-1;}else if(itemIndex>=archive.statuses[statusIndex].items.length){statusIndex++;if(statusIndex>=archive.statuses.length){close();return;}itemIndex=0;}show();}
+  function step(direction){itemIndex+=direction;if(itemIndex<0){if(statusIndex===0){itemIndex=0;show();return;}statusIndex--;itemIndex=folge[statusIndex].items.length-1;}else if(itemIndex>=folge[statusIndex].items.length){statusIndex++;if(statusIndex>=folge.length){close();return;}itemIndex=0;}show();}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog&&!paused)toggle();syncMusic();});
   window.addEventListener('hashchange',()=>{if(location.hash.split('/')[0]!=='#nature'){musicWanted=false;close();disableMusic();}});
   window.addEventListener('pagehide',()=>{musicWanted=false;close();disableMusic();});
@@ -461,12 +464,14 @@
   const ANREISE_SVG={
     zug:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="14.5" rx="3.5" fill="currentColor"/><rect x="7.5" y="5.5" width="9" height="4.5" rx="1" fill="#fff"/><circle cx="9" cy="13.5" r="1.4" fill="#fff"/><circle cx="15" cy="13.5" r="1.4" fill="#fff"/><path d="M8.5 17.5 6 21.5M15.5 17.5 18 21.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11.5 7.5 6h9l2 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2.5" y="11" width="19" height="6.5" rx="2.2" fill="currentColor"/><circle cx="7.5" cy="17.5" r="2.3" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="16.5" cy="17.5" r="2.3" fill="currentColor" stroke="#fff" stroke-width="1.2"/></svg>',
+    bus:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14.5" rx="2.5" fill="currentColor"/><rect x="5" y="5.5" width="14" height="5" rx=".8" fill="#fff"/><circle cx="7.5" cy="14" r="1.3" fill="#fff"/><circle cx="16.5" cy="14" r="1.3" fill="#fff"/><path d="M6.5 17.5v3M17.5 17.5v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     taxi:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="3" rx=".8" fill="currentColor"/><path d="M5.5 12.5 7.5 7h9l2 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2.5" y="12" width="19" height="6" rx="2.2" fill="currentColor"/><circle cx="7.5" cy="18.2" r="2.1" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="16.5" cy="18.2" r="2.1" fill="currentColor" stroke="#fff" stroke-width="1.2"/></svg>'
   };
-  const ANREISE_NAME={flug:'Flug',zug:'Zug',auto:'Auto',taxi:'Taxi'};
+  const ANREISE_NAME={flug:'Flug',zug:'Zug',auto:'Auto',taxi:'Taxi',bus:'Reisebus'};
+  const ANREISE_SCHLUESSEL={reisebus:'bus'};   // Schreibweise in den Daten -> Symbol
   // "Zug + Taxi" -> ['zug','taxi']; unbekannte Angaben fallen weg.
   function anreiseArten(texte,flug){
-    const arten=[];texte.forEach(t=>t.split('+').forEach(x=>{const k=x.trim().toLowerCase();if(ANREISE_NAME[k]&&!arten.includes(k))arten.push(k);}));
+    const arten=[];texte.forEach(t=>t.split('+').forEach(x=>{const t=x.trim().toLowerCase(),k=ANREISE_SCHLUESSEL[t]||t;if(ANREISE_NAME[k]&&!arten.includes(k))arten.push(k);}));
     if(flug&&!arten.includes('flug'))arten.unshift('flug');return arten;
   }
   function anreiseSymbol(art,winkel){
@@ -490,7 +495,7 @@
     frueher.forEach(f=>{const k=f.lat+','+f.lon,p=punkte.get(k)||{f,jahre:[],flug:false,anreise:new Set()};p.jahre.push(f.jahr);p.flug=p.flug||f.flug===true;
       if(typeof f.anreise==='string'&&f.anreise)p.anreise.add(f.anreise);punkte.set(k,p);});
     fruehSymbole=[];
-    punkte.forEach(({f,jahre,flug,anreise})=>{
+    punkte.forEach(({f,jahre,flug,anreise},schluessel)=>{
       // Anreise als dünne gestrichelte Linie ab „Deutschland“ mit Symbol in der Bogenmitte (seit 29.12.2026).
       // Leiser als die Reisen mit Bildern; das Symbol erscheint erst, wenn die Linie lang genug ist (symboleAnpassen).
       const arten=anreiseArten([...anreise],flug);
@@ -502,7 +507,7 @@
         fruehSymbole.push({m,a:start,b:[f.lat,f.lon]});
       }
       L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(escapeText(f.name+' · '+jahre.sort().join(', ')),{direction:'top',offset:[0,-6]})
-        .on('click',e=>e.target.openTooltip()).addTo(karteEbene);
+        .on('click',e=>{e.target.openTooltip();fruehZeigen(schluessel);}).addTo(karteEbene);
     });
     karte.off('zoomend',symboleAnpassen).on('zoomend',symboleAnpassen);symboleAnpassen();
     reisen.forEach(r=>{
@@ -530,7 +535,7 @@
   }
   function uebersichtPanel(){
     const panel=document.getElementById('momente-karte-panel'),u=archive.reiseuebersicht;panel.replaceChildren();panel.classList.remove('ist-ort');
-    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Reise antippen – hier oder auf der Karte –, um ihre Orte und Bilder zu sehen. Gestrichelt: Anreise ab Deutschland – Flug, Zug oder Auto; die Symbole erscheinen beim Hineinzoomen.'));
+    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Reise antippen – hier oder auf der Karte –, um ihre Orte und Bilder zu sehen. Gestrichelt: Anreise ab Deutschland – Flug, Zug, Bus oder Auto; die Symbole erscheinen beim Hineinzoomen.'));
     const liste=el('ul','momente-karte-reiseliste');
     [...(archive.karten||[])].reverse().forEach(r=>{
       const li=el('li'),b=el('button','momente-karte-reise');b.type='button';
@@ -544,21 +549,55 @@
     panel.append(liste);
     const frueher=[...(u.frueher||[])].sort((a,b)=>b.jahr-a.jahr||a.name.localeCompare(b.name,'de'));
     if(!frueher.length)return;
-    panel.append(el('h4','','Frühere Reisen'),el('p','momente-karte-tipp','Ort, Jahr und Anreise, ohne Bilder.'));
-    const fl=el('ul','momente-karte-liste');
+    panel.append(el('h4','','Frühere Reisen'),el('p','momente-karte-tipp','Ort, Jahr und Anreise, dazu einige ausgewählte Bilder.'));
+    const fl=el('ul','momente-karte-liste momente-karte-frueherliste');
     frueher.forEach(f=>{
-      const li=el('li'),b=el('button');b.type='button';
-      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name));
-      const jahr=el('small','momente-karte-frueher-jahr',String(f.jahr)),arten=anreiseArten(typeof f.anreise==='string'?[f.anreise]:[],f.flug===true);
-      if(arten.length){const s=el('span','momente-anreise-liste');s.innerHTML=arten.map(x=>anreiseSymbol(x,0)).join('');
-        const text=arten.map(x=>ANREISE_NAME[x]).join(' + ');s.title=text;s.setAttribute('role','img');s.setAttribute('aria-label','Anreise: '+text);jahr.prepend(s);}
+      const li=el('li'),b=el('button');b.type='button';b.dataset.frueh=f.id;
+      if(f.bilder){const d=el('span','momente-karte-frueher-daumen');d.append(vorschauBild({type:'image',src:f.bilder[0].src}));b.append(d);}
+      else b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''));
+      b.append(el('span','',f.name));
+      const jahr=el('small','momente-karte-frueher-jahr',String(f.jahr)),text=anreiseText(f);
+      if(text){const s=el('span','momente-anreise-liste');s.innerHTML=anreiseArten(anreiseListe(f),f.flug===true).map(x=>anreiseSymbol(x,0)).join('');
+        s.title=text;s.setAttribute('role','img');s.setAttribute('aria-label','Anreise: '+text);jahr.prepend(s);}
       b.append(jahr);
-      b.onclick=()=>{if(!karte)return;const z=f.land?4:f.region?7:10;   // Land / Region (Ort unbekannt) / Ort
-        const tip=()=>karteEbene&&karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});
-        if(ruhig()){karte.setView([f.lat,f.lon],z);tip();}else{karte.once('moveend',tip);karte.flyTo([f.lat,f.lon],z,{duration:FLUG_S+.3});}};
+      b.onclick=()=>{fruehFliegen(f);fruehZeigen(fruehSchluessel(f),true);};
       li.append(b);fl.append(li);
     });
     panel.append(fl);
+  }
+  // ── Frühere Reisen mit Bildern (seit 29.12.2026) ─────────────────────────
+  // Wenige ausgewählte Bilder je Reise (assets/momente/frueher/), ohne Statusmeldung und ohne Ortsangaben
+  // je Bild. Gleicher Punkt, mehrere Jahre (Australien): eine Ansicht mit beiden Reisen.
+  const fruehSchluessel=f=>f.lat+','+f.lon;
+  const anreiseListe=f=>typeof f.anreise==='string'?[f.anreise]:[];
+  const anreiseText=f=>anreiseArten(anreiseListe(f),f.flug===true).map(x=>ANREISE_NAME[x]).join(' + ');
+  function fruehFliegen(f){
+    if(!karte)return;const z=f.land?4:f.region?7:10;   // Land / Region (Ort unbekannt) / Ort
+    const tip=()=>karteEbene&&karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});
+    if(ruhig()){karte.setView([f.lat,f.lon],z);tip();}else{karte.once('moveend',tip);karte.flyTo([f.lat,f.lon],z,{duration:FLUG_S+.3});}
+  }
+  // Bilderfolge für den Viewer: eine Pseudo-Statusmeldung, die nur im Viewer lebt (nicht in der Galerie).
+  const fruehFolge=f=>({title:f.name,zeitText:String(f.jahr),items:f.bilder.map(b=>({type:'image',src:b.src,alt:b.alt,text:b.text||b.alt,fit:'contain',duration:6}))});
+  function fruehZeigen(schluessel,fokus){
+    const panel=document.getElementById('momente-karte-panel');
+    const reisen=(archive.reiseuebersicht.frueher||[]).filter(f=>fruehSchluessel(f)===schluessel).sort((a,b)=>b.jahr-a.jahr);
+    if(!panel||!reisen.length||karteReise!=='alle')return;
+    tourStoppen();panel.replaceChildren();panel.classList.add('ist-ort');panel.onkeydown=null;
+    const nav=el('div','momente-karte-nav'),zurueck=el('button','momente-karte-zurueck','← Alle Reisen');zurueck.type='button';
+    zurueck.onclick=()=>{uebersichtPanel();const b=panel.querySelector('[data-frueh="'+reisen[0].id+'"]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});}};
+    nav.append(zurueck);panel.append(nav);
+    reisen.forEach(f=>{
+      const titel=el('h3','momente-karte-ortstitel');titel.append(el('span','',f.name+' '+f.jahr));panel.append(titel);
+      const text=anreiseText(f);if(text)panel.append(el('p','momente-karte-besuch momente-karte-anreise','Anreise: '+text));
+      if(!f.bilder){panel.append(el('p','momente-karte-tipp','Keine Bilder ausgewählt.'));return;}
+      const reihe=el('div','momente-karte-folien'),liste=[fruehFolge(f)];
+      f.bilder.forEach((bild,n)=>{
+        const b=el('button');b.type='button';b.setAttribute('aria-label',f.name+' '+f.jahr+', Bild '+(n+1)+' von '+f.bilder.length+': '+bild.alt);
+        b.append(vorschauBild({type:'image',src:bild.src}));b.onclick=()=>open(0,b,n,liste);reihe.append(b);
+      });
+      panel.append(reihe);
+    });
+    if(fokus)zurueck.focus({preventScroll:true});
   }
   // Fotopunkte zeichnen: rundes Titelbild mit Nummer (Reihenfolge des ersten Besuchs).
   // Nahe beieinander liegende Orte werden gebündelt (Klick zoomt hinein).
