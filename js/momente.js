@@ -456,6 +456,30 @@
   }
   // Seitlicher Rand für die Reise-Etiketten; auf schmalen Bildschirmen kleiner, sonst schrumpft die Welt.
   function uebersichtsRand(){const rand=Math.min(80,Math.round(karte.getSize().x*.08));return {paddingTopLeft:[rand,40],paddingBottomRight:[rand,20],maxZoom:5};}
+  // ── Anreise früherer Reisen: Flug, Zug, Auto, Taxi ──
+  // Symbole als eigenes SVG in Akzentfarbe (Emoji wären bunt und je System verschieden); Flug wie bei Japan als ✈︎.
+  const ANREISE_SVG={
+    zug:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="14.5" rx="3.5" fill="currentColor"/><rect x="7.5" y="5.5" width="9" height="4.5" rx="1" fill="#fff"/><circle cx="9" cy="13.5" r="1.4" fill="#fff"/><circle cx="15" cy="13.5" r="1.4" fill="#fff"/><path d="M8.5 17.5 6 21.5M15.5 17.5 18 21.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    auto:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 11.5 7.5 6h9l2 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2.5" y="11" width="19" height="6.5" rx="2.2" fill="currentColor"/><circle cx="7.5" cy="17.5" r="2.3" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="16.5" cy="17.5" r="2.3" fill="currentColor" stroke="#fff" stroke-width="1.2"/></svg>',
+    taxi:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="3" rx=".8" fill="currentColor"/><path d="M5.5 12.5 7.5 7h9l2 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="2.5" y="12" width="19" height="6" rx="2.2" fill="currentColor"/><circle cx="7.5" cy="18.2" r="2.1" fill="currentColor" stroke="#fff" stroke-width="1.2"/><circle cx="16.5" cy="18.2" r="2.1" fill="currentColor" stroke="#fff" stroke-width="1.2"/></svg>'
+  };
+  const ANREISE_NAME={flug:'Flug',zug:'Zug',auto:'Auto',taxi:'Taxi'};
+  // "Zug + Taxi" -> ['zug','taxi']; unbekannte Angaben fallen weg.
+  function anreiseArten(texte,flug){
+    const arten=[];texte.forEach(t=>t.split('+').forEach(x=>{const k=x.trim().toLowerCase();if(ANREISE_NAME[k]&&!arten.includes(k))arten.push(k);}));
+    if(flug&&!arten.includes('flug'))arten.unshift('flug');return arten;
+  }
+  function anreiseSymbol(art,winkel){
+    return art==='flug'?'<span style="transform:rotate('+(winkel||0).toFixed(0)+'deg)">✈\uFE0E</span>':'<span class="momente-anreise-svg">'+ANREISE_SVG[art]+'</span>';
+  }
+  // Symbol nur zeigen, wenn die Linie auf dem Bildschirm mindestens 70 px lang ist –
+  // in der Weltansicht lägen die Deutschland-Symbole sonst übereinander.
+  let fruehSymbole=[];
+  function symboleAnpassen(){
+    if(!karte)return;
+    fruehSymbole.forEach(({m,a,b})=>{const e=m.getElement();if(!e)return;
+      e.classList.toggle('ist-versteckt',karte.latLngToLayerPoint(a).distanceTo(karte.latLngToLayerPoint(b))<70);});
+  }
   function uebersichtZeichnen(neuAusrichten,animieren){
     karteReiseAktiv=null;if(pinEbene){pinEbene.remove();pinEbene=null;}
     const u=archive.reiseuebersicht,reisen=archive.karten||[],start=[u.start.lat,u.start.lon],frueher=u.frueher||[];
@@ -465,12 +489,22 @@
     const punkte=new Map();
     frueher.forEach(f=>{const k=f.lat+','+f.lon,p=punkte.get(k)||{f,jahre:[],flug:false,anreise:new Set()};p.jahre.push(f.jahr);p.flug=p.flug||f.flug===true;
       if(typeof f.anreise==='string'&&f.anreise)p.anreise.add(f.anreise);punkte.set(k,p);});
+    fruehSymbole=[];
     punkte.forEach(({f,jahre,flug,anreise})=>{
-      // Geflogen (Angabe von Alexander): dünne Linie ohne Flugzeug, damit die Reisen mit Bildern vorn bleiben.
-      if(flug)L.polyline(bogen(start,[f.lat,f.lon]),{className:'momente-flug momente-flug-frueher',weight:1.5,dashArray:'3 6',interactive:false}).addTo(karteEbene);
-      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(escapeText(f.name+' · '+jahre.sort().join(', ')+(anreise.size?' · '+[...anreise].join(' / '):'')),{direction:'top',offset:[0,-6]})
+      // Anreise als dünne gestrichelte Linie ab „Deutschland“ mit Symbol in der Bogenmitte (seit 29.12.2026).
+      // Leiser als die Reisen mit Bildern; das Symbol erscheint erst, wenn die Linie lang genug ist (symboleAnpassen).
+      const arten=anreiseArten([...anreise],flug);
+      if(arten.length){
+        const pts=bogen(start,[f.lat,f.lon]),boden=!arten.includes('flug');
+        L.polyline(pts,{className:'momente-flug momente-flug-frueher'+(boden?' momente-weg-boden':''),weight:boden?2:1.5,dashArray:boden?'4 6':'3 6',interactive:false}).addTo(karteEbene);
+        const a=karte.latLngToLayerPoint(pts[15]),b=karte.latLngToLayerPoint(pts[17]),w=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+        const m=L.marker(pts[16],{icon:L.divIcon({className:'momente-flugzeug momente-anreise-symbol',html:arten.map(x=>anreiseSymbol(x,w)).join(''),iconSize:[22*arten.length,22]}),interactive:false,keyboard:false}).addTo(karteEbene);
+        fruehSymbole.push({m,a:start,b:[f.lat,f.lon]});
+      }
+      L.circleMarker([f.lat,f.lon],{radius:6,weight:2,className:'momente-frueher'}).bindTooltip(escapeText(f.name+' · '+jahre.sort().join(', ')),{direction:'top',offset:[0,-6]})
         .on('click',e=>e.target.openTooltip()).addTo(karteEbene);
     });
+    karte.off('zoomend',symboleAnpassen).on('zoomend',symboleAnpassen);symboleAnpassen();
     reisen.forEach(r=>{
       const ziel=reiseMitte(r),pts=bogen(start,ziel);
       const linie=L.polyline(pts,{className:'momente-flug',weight:2,dashArray:'6 8',interactive:false}).addTo(karteEbene);
@@ -496,7 +530,7 @@
   }
   function uebersichtPanel(){
     const panel=document.getElementById('momente-karte-panel'),u=archive.reiseuebersicht;panel.replaceChildren();panel.classList.remove('ist-ort');
-    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Reise antippen – hier oder auf der Karte –, um ihre Orte und Bilder zu sehen. Gestrichelt: Flüge ab Deutschland.'));
+    panel.append(el('h3','','Alle Reisen'),el('p','momente-karte-tipp','Reise antippen – hier oder auf der Karte –, um ihre Orte und Bilder zu sehen. Gestrichelt: Anreise ab Deutschland – Flug, Zug oder Auto; die Symbole erscheinen beim Hineinzoomen.'));
     const liste=el('ul','momente-karte-reiseliste');
     [...(archive.karten||[])].reverse().forEach(r=>{
       const li=el('li'),b=el('button','momente-karte-reise');b.type='button';
@@ -514,7 +548,11 @@
     const fl=el('ul','momente-karte-liste');
     frueher.forEach(f=>{
       const li=el('li'),b=el('button');b.type='button';
-      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name),el('small','',f.jahr+(typeof f.anreise==='string'&&f.anreise?' · '+f.anreise:'')));
+      b.append(el('span','momente-karte-nr momente-karte-frueher-nr',''),el('span','',f.name));
+      const jahr=el('small','momente-karte-frueher-jahr',String(f.jahr)),arten=anreiseArten(typeof f.anreise==='string'?[f.anreise]:[],f.flug===true);
+      if(arten.length){const s=el('span','momente-anreise-liste');s.innerHTML=arten.map(x=>anreiseSymbol(x,0)).join('');
+        const text=arten.map(x=>ANREISE_NAME[x]).join(' + ');s.title=text;s.setAttribute('role','img');s.setAttribute('aria-label','Anreise: '+text);jahr.prepend(s);}
+      b.append(jahr);
       b.onclick=()=>{if(!karte)return;const z=f.land?4:f.region?7:10;   // Land / Region (Ort unbekannt) / Ort
         const tip=()=>karteEbene&&karteEbene.eachLayer(l=>{if(l.getTooltip&&l.getTooltip()&&l.getLatLng&&l.getLatLng().equals([f.lat,f.lon]))l.openTooltip();});
         if(ruhig()){karte.setView([f.lat,f.lon],z);tip();}else{karte.once('moveend',tip);karte.flyTo([f.lat,f.lon],z,{duration:FLUG_S+.3});}};
