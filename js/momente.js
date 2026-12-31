@@ -190,16 +190,50 @@
       }
       if(!grid.isConnected)return;
       grid.replaceChildren();message.textContent=archive.statuses.length?(archive.statuses.every(s=>s.demo)?'Demo-Archiv · Die folgenden Medien und Texte sind reine Funktionsbeispiele.':'Archivierte Statusmeldungen · Neueste zuerst.'):'Noch keine Momente archiviert.';
+      // ENTWURF Gruppierung: Jahresüberschriften, Reisen als eigener Block. GRUPPIEREN=false stellt die alte flache Liste her.
+      const GRUPPIEREN=true;
+      const nav=grid.parentElement.querySelector('.momente-jahre');if(nav)nav.remove();
+      const reisen=GRUPPIEREN?reiseGruppen(archive):[];
+      const jahre=[...new Set(archive.statuses.map(s=>s.publishedAt.slice(0,4)))];
+      if(GRUPPIEREN&&jahre.length>1){
+        const n=el('nav','momente-jahre');n.setAttribute('aria-label','Zu einem Jahr springen');
+        jahre.forEach(j=>{const a=el('a','',j);a.href='#momente-jahr-'+j;a.onclick=e=>{e.preventDefault();const z=document.getElementById('momente-jahr-'+j);if(z)z.scrollIntoView({behavior:reduced.matches?'auto':'smooth'});};n.append(a);});
+        grid.before(n);
+      }
+      let jahr='',block=null,blockReise=null;
       archive.statuses.forEach((s,index)=>{
         const card=el('button','momente-card');card.type='button';
         const img=el('img');img.src=s.cover;img.alt=s.coverAlt||'';img.loading='lazy';
         const body=el('span','momente-card-body');
         if(s.demo)body.append(el('small','','DEMO · Keine persönliche Statusmeldung'));
         body.append(el('strong','',s.title),el('small','',date(s.publishedAt)+' · '+s.items.length+' Elemente'));
-        if(s.description)body.append(el('span','',s.description));card.append(img,body);card.onclick=()=>open(index,card);grid.append(card);
+        if(s.description)body.append(el('span','',s.description));card.append(img,body);card.onclick=()=>open(index,card);
+        if(!GRUPPIEREN){grid.append(card);return;}
+        const j=s.publishedAt.slice(0,4);
+        if(j!==jahr){jahr=j;block=null;blockReise=null;const h=el('h3','momente-jahr',j);h.id='momente-jahr-'+j;grid.append(h);}
+        const r=reisen.find(x=>s.publishedAt>=x.von&&s.publishedAt<=x.bis)||null;
+        if(r!==blockReise||!block){
+          blockReise=r;
+          if(r){block=el('section','momente-reise');const h=el('h4','momente-reise-titel','📍 '+r.titel);const t=el('small','',r.zeitraum);h.append(' ',t);const g=el('div','momente-grid momente-reise-grid');block.append(h,g);grid.append(block);block=g;}
+          else block=grid;
+        }
+        block.append(card);
       });
       karteEinrichten();
     }catch(e){message.textContent='Das Archiv konnte nicht geladen werden. Bitte daten/momente.json prüfen und die Datenspiegel mit scripts/spiegel-synchronisieren.py aktualisieren.';console.warn('Momente:',e.message);}
+  }
+  // ENTWURF: Reisezeiträume aus den Reisekarten (Besuchstage, plus ein Tag für den Rückblick am Folgetag)
+  // und aus früheren Reisen, die ausdrücklich 'tage' tragen. Nur Daten, keine Ortsangaben aus den Medien.
+  function reiseGruppen(a){
+    const plus=(t,n)=>{const d=new Date(t+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+    const fmt=(von,bis)=>{const f=o=>new Intl.DateTimeFormat('de-DE',Object.assign({timeZone:'UTC'},o));const v=new Date(von+'T00:00:00Z'),b=new Date(bis+'T00:00:00Z');
+      return v.getUTCMonth()===b.getUTCMonth()?f({day:'numeric'}).format(v)+'.–'+f({day:'numeric',month:'long'}).format(b):f({day:'numeric',month:'long'}).format(v)+' – '+f({day:'numeric',month:'long'}).format(b);};
+    const liste=[];
+    (a.karten||[]).forEach(k=>{const t=k.orte.flatMap(o=>o.tage||[]).sort();if(!t.length)return;
+      const von=t[0],bis=plus(t[t.length-1],1);liste.push({titel:k.titel.replace(/\s*\d{4}$/,''),von,bis,zeitraum:fmt(von,bis)});});
+    ((a.reiseuebersicht||{}).frueher||[]).forEach(f=>{const t=f.tage;if(!(Array.isArray(t)&&t.length===2&&t.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))&&t[0]<=t[1]))return;
+      liste.push({titel:f.name,von:t[0],bis:t[1],zeitraum:fmt(t[0],t[1])});});
+    return liste;
   }
   // liste: Folge, durch die der Viewer blättert – sonst alle Statusmeldungen, bei früheren Reisen nur deren Bilder.
   function open(index,card,startItem=0,liste=archive.statuses){

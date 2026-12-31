@@ -303,3 +303,12 @@
   .momente-karte-reise-text strong{font-size:4.2vw}.momente-karte-reise-text small{font-size:3.3vw}
   .momente-karte-hinweis{font-size:4vw}
 }
+/* ENTWURF Gruppierung (js/momente.js, GRUPPIEREN): Jahressprungleiste, Jahresüberschrift, Reiseblock. */
+.momente-jahre{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.momente-jahre a{padding:.35rem .9rem;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-weight:600}
+@media(hover:hover){.momente-jahre a:hover{border-color:var(--accent)}}
+.momente-jahr{grid-column:1/-1;margin:1.5rem 0 0;font-family:var(--fh);font-size:1.8rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;scroll-margin-top:90px}
+.momente-grid>.momente-jahr:first-child{margin-top:0}
+.momente-reise{grid-column:1/-1;border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1rem}
+.momente-reise-titel{margin:0 0 .8rem;font-family:var(--fh);font-size:1.3rem}
+.momente-reise-titel small{font-family:inherit;font-size:.85rem;font-weight:400;color:var(--text2)}
