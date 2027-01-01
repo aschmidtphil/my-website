@@ -192,6 +192,10 @@
       grid.replaceChildren();message.textContent=archive.statuses.length?(archive.statuses.every(s=>s.demo)?'Demo-Archiv · Die folgenden Medien und Texte sind reine Funktionsbeispiele.':'Archivierte Statusmeldungen · Neueste zuerst.'):'Noch keine Momente archiviert.';
       // ENTWURF Gruppierung: Jahresüberschriften, Reisen als eigener Block. GRUPPIEREN=false stellt die alte flache Liste her.
       const GRUPPIEREN=true;
+      // ENTWURF Reisedarstellung: 'flagge' = Flagge auf der Kachel, 'block' = eigener Reiseblock, 'beides'.
+      // Zum Vergleich per Adresse wählbar, z. B. index.html?reise=block#nature
+      const REISE=(['flagge','block','beides'].find(x=>x===new URLSearchParams(location.search).get('reise')))||'flagge';
+      const notizen=await lokaleNotizen();if(!grid.isConnected)return;lokaleBilderAnhaengen(notizen);
       const nav=grid.parentElement.querySelector('.momente-jahre');if(nav)nav.remove();
       const reisen=GRUPPIEREN?reiseGruppen(archive):[];
       const jahre=[...new Set(archive.statuses.map(s=>s.publishedAt.slice(0,4)))];
@@ -208,13 +212,17 @@
         if(s.demo)body.append(el('small','','DEMO · Keine persönliche Statusmeldung'));
         body.append(el('strong','',s.title),el('small','',date(s.publishedAt)+' · '+s.items.length+' Elemente'));
         if(s.description)body.append(el('span','',s.description));card.append(img,body);card.onclick=()=>open(index,card);
+        const lokal=notizen&&lokaleHerkunft(s,notizen);
+        if(lokal){const b=el('small','momente-lokal-herkunft'+(lokal.genau?' ist-genau':''),'🔒 '+lokal.text);b.title='Nur lokal sichtbar'+(lokal.erklaerung?': '+lokal.erklaerung:'');body.prepend(b);}
         if(!GRUPPIEREN){grid.append(card);return;}
         const j=s.publishedAt.slice(0,4);
         if(j!==jahr){jahr=j;block=null;blockReise=null;const h=el('h3','momente-jahr',j);h.id='momente-jahr-'+j;grid.append(h);}
-        const r=reisen.find(x=>s.publishedAt>=x.von&&s.publishedAt<=x.bis)||null;
+        const treffer=reisen.find(x=>s.publishedAt>=x.von&&s.publishedAt<=x.bis)||null;
+        if(treffer&&FLAGGEN[treffer.flagge]&&REISE!=='block'){const f=el('span','momente-card-flagge');f.innerHTML=FLAGGEN[treffer.flagge];f.title=treffer.titel;f.setAttribute('role','img');f.setAttribute('aria-label',treffer.titel);card.classList.add('hat-flagge');card.prepend(f);}
+        const r=REISE==='flagge'?null:treffer;
         if(r!==blockReise||!block){
           blockReise=r;
-          if(r){block=el('section','momente-reise');const h=el('h4','momente-reise-titel','📍 '+r.titel);const t=el('small','',r.zeitraum);h.append(' ',t);const g=el('div','momente-grid momente-reise-grid');block.append(h,g);grid.append(block);block=g;}
+          if(r){block=el('section','momente-reise');const h=el('h4','momente-reise-titel');if(FLAGGEN[r.flagge]){const f=el('span','momente-titel-flagge');f.innerHTML=FLAGGEN[r.flagge];f.setAttribute('aria-hidden','true');h.append(f,' ');}else h.append('📍 ');h.append(r.titel);const t=el('small','',r.zeitraum);h.append(' ',t);const g=el('div','momente-grid momente-reise-grid');block.append(h,g);grid.append(block);block=g;}
           else block=grid;
         }
         block.append(card);
@@ -230,10 +238,42 @@
       return v.getUTCMonth()===b.getUTCMonth()?f({day:'numeric'}).format(v)+'.–'+f({day:'numeric',month:'long'}).format(b):f({day:'numeric',month:'long'}).format(v)+' – '+f({day:'numeric',month:'long'}).format(b);};
     const liste=[];
     (a.karten||[]).forEach(k=>{const t=k.orte.flatMap(o=>o.tage||[]).sort();if(!t.length)return;
-      const von=t[0],bis=plus(t[t.length-1],1);liste.push({titel:k.titel.replace(/\s*\d{4}$/,''),von,bis,zeitraum:fmt(von,bis)});});
+      const von=t[0],bis=plus(t[t.length-1],1);liste.push({titel:k.titel.replace(/\s*\d{4}$/,''),flagge:k.flaggeLand||'',von,bis,zeitraum:fmt(von,bis)});});
     ((a.reiseuebersicht||{}).frueher||[]).forEach(f=>{const t=f.tage;if(!(Array.isArray(t)&&t.length===2&&t.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))&&t[0]<=t[1]))return;
-      liste.push({titel:f.name,von:t[0],bis:t[1],zeitraum:fmt(t[0],t[1])});});
+      liste.push({titel:f.name,flagge:f.flaggeLand||'',von:t[0],bis:t[1],zeitraum:fmt(t[0],t[1])});});
     return liste;
+  }
+  // Vereinfachte Flaggen als SVG (Windows zeigt Flaggen-Emojis nur als Buchstaben). Seitenverhältnis 3:2, ohne Wappenkrone.
+  const FLAGGEN={
+    JP:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>',
+    ES:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
+    HR:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#171796"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#f00"/><path d="M12 5.5h6v6.5a3 3 0 0 1-6 0z" fill="#fff" stroke="#f00" stroke-width=".4"/><path d="M12 5.5h1.2v1.2H12zm2.4 0h1.2v1.2h-1.2zm2.4 0H18v1.2h-1.2zM13.2 6.7h1.2v1.2h-1.2zm2.4 0h1.2v1.2h-1.2zM12 7.9h1.2v1.2H12zm2.4 0h1.2v1.2h-1.2zm2.4 0H18v1.2h-1.2zM13.2 9.1h1.2v1.2h-1.2zm2.4 0h1.2v1.2h-1.2zM12 10.3h1.2v1.2H12zm2.4 0h1.2v1.2h-1.2zm2.4 0H18v1.2h-1.2zM13.2 11.5h1.2v1.2h-1.2zm2.4 0h1.2v1.2h-1.2zm-1.2 1.2h1.2v1.2h-1.2z" fill="#f00"/></svg>'
+  };
+  // Lokale Arbeitsnotizen: nur auf dem eigenen Rechner (localhost) aus einer nicht veröffentlichten Datei.
+  // Online wird nichts angefragt und nichts angezeigt.
+  let notizenCache;
+  async function lokaleNotizen(){
+    if(notizenCache!==undefined)return notizenCache;
+    notizenCache=null;
+    if(!['127.0.0.1','localhost'].includes(location.hostname))return null;
+    try{const r=await fetch('outputs/momente-lokal.json',{cache:'no-store'});if(r.ok)notizenCache=await r.json();}catch(e){}
+    return notizenCache;
+  }
+  // Lokale Zusatzbilder früherer Reisen (z. B. Fotos mit Personen): stehen nur in outputs/momente-lokal.json,
+  // die Bilder nur in outputs/momente-lokal/. Nie im öffentlichen Archiv; online lädt lokaleNotizen() nichts.
+  function lokaleBilderAnhaengen(n){
+    const z=n&&n.fruehBilder,u=archive.reiseuebersicht;if(!z||!u)return;
+    (u.frueher||[]).forEach(f=>{const extra=z[f.id];if(!Array.isArray(extra))return;
+      const neu=extra.filter(b=>b&&typeof b.src==='string'&&/^outputs\/momente-lokal\/[\w-]+\.webp$/.test(b.src)&&typeof b.alt==='string'&&!(f.bilder||[]).some(x=>x.src===b.src));
+      if(neu.length)f.bilder=[...(f.bilder||[]),...neu];});
+  }
+  function lokaleHerkunft(s,n){
+    const tab=n.herkunft||{};const p=s.provenance||{};
+    if(n.status&&n.status[s.id])return n.status[s.id];
+    if(p.sourceRecordingRef&&tab.aufnahme)return tab.aufnahme;
+    const z={};s.items.forEach(i=>{const m=(i.provenance||{}).matchMethod;if(m)z[m]=(z[m]||0)+1;});
+    const m=Object.keys(z).sort((a,b)=>z[b]-z[a])[0];
+    return (m&&tab[m])||null;
   }
   // liste: Folge, durch die der Viewer blättert – sonst alle Statusmeldungen, bei früheren Reisen nur deren Bilder.
   function open(index,card,startItem=0,liste=archive.statuses){

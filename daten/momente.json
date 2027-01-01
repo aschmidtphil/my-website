@@ -4559,6 +4559,563 @@
       ]
     },
     {
+      "id": "osterwochenende-eichhoernchen-2026-04-12",
+      "title": "Osterwochenende mit A- und B-Hörnchen · 12. April 2026",
+      "publishedAt": "2026-04-12",
+      "description": "Neue Wege am Skulpturenpark, eine Ente im Teich, blaue Blüten, eine kleine Maus, Eichhörnchen im Gelpetal und ein Lego-Party-Turnier.",
+      "cover": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/vorschau.webp",
+      "coverAlt": "Kleine braune Maus auf dem Asphalt",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": false,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/01.webp",
+          "text": "Neue Wege entdeckt.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Schild Skulpturenpark Waldfrieden an einer Mauer im Wald",
+          "duration": 6
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/02.mp4",
+          "text": "Auszeit & Reset.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/03.webp",
+          "text": "",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Kleiner Teich mit Wiese im Vordergrund, Bäume im ersten Grün",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/04.webp",
+          "text": "Manchmal reicht ein neuer Blickwinkel.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Ausblick über ein bewaldetes Tal, rechts ein Weg",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/05.webp",
+          "text": "Frühling macht langsam ernst.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Blaue Traubenhyazinthen im Gras",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/06.webp",
+          "text": "Wiedersehen?",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Kleine braune Maus auf dem Asphalt",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/07.webp",
+          "text": "Dieses Grün fühlt sich gesund an.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Leuchtend grüne Sträucher an der Gelpe",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/08.webp",
+          "text": "Irgendwie beruhigend, dieses Grün.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Knallgrünes Efeublatt im braunen Laub",
+          "duration": 6
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/09.mp4",
+          "text": "Beschäftigt wie wir alle.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/10.webp",
+          "text": "A- und B-Hörnchen / Chip und Chap? (Dann war das eben wohl Samson / Trixi? 😅)",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Zwei Eichhörnchen im Laub, vorne ein hellbraunes, hinten ein dunkelbraunes",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/11.webp",
+          "text": "Überall neues Leben.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Teich mit orangefarbenen Fischen, am Ufer eine Kanadagans",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/osterwochenende-eichhoernchen-2026-04-12/12.webp",
+          "text": "Traditionelle Turniere. 🎮",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Wohnzimmer mit Fernseher, auf dem ein Lego-Party-Minispiel läuft",
+          "duration": 6
+        }
+      ]
+    },
+    {
+      "id": "inliner-idylle-design-update-2026-03-22",
+      "title": "Inliner, Idylle und ein Design-Update · 22. März 2026",
+      "publishedAt": "2026-03-22",
+      "description": "Die erste Inliner-Runde des Jahres, Sonne, Kirschblüten, ein stiller Waldsee, ein Stück Idylle und eine Motorhaube mit neuem Design.",
+      "cover": "assets/momente/inliner-idylle-design-update-2026-03-22/vorschau.webp",
+      "coverAlt": "Blühender Kirschbaum vor blauem Himmel",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": false,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "video",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/01.mp4",
+          "text": "Zwischen Gleichgewicht und Freiheit: erste Runde dieses Jahr. 🛼",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/02.webp",
+          "text": "Sonne tut gut.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Selfie in der Sonne, im Hintergrund Bäume und Häuser",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/03.webp",
+          "text": "Ein bisschen Leben kommt zurück. 🌸",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Blühender Kirschbaum vor blauem Himmel",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/04.webp",
+          "text": "Kurz raus, Kopf wieder gerade.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Wald mit Gegenlicht, Sonne zwischen den Stämmen, dahinter ein Teich",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/05.webp",
+          "text": "Für einen Moment war alles still.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Waldsee mit Spiegelung, Herbstlaub am Ufer",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/06.webp",
+          "text": "Ein Stück Idylle im Alltag.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Wiese, dahinter Wald mit umgestürzten Bäumen und rechts ein kleiner Teich",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/inliner-idylle-design-update-2026-03-22/07.webp",
+          "text": "Design-Update.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Silberne Motorhaube mit großer Delle",
+          "duration": 6
+        }
+      ]
+    },
+    {
+      "id": "gelpetal-hummel-erpel-2026-03-08",
+      "title": "Sonntag im Gelpetal mit Hummel und vier Erpeln · 8. März 2026",
+      "publishedAt": "2026-03-08",
+      "description": "Sonnenlicht zwischen den Bäumen, Bachrauschen und Vogelstimmen, die erste Hummel im Moos und vier Erpel auf Sonntagsausflug.",
+      "cover": "assets/momente/gelpetal-hummel-erpel-2026-03-08/vorschau.webp",
+      "coverAlt": "Sonnenlicht fällt durch kahle Bäume, unten ein Bach",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": false,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/01.webp",
+          "text": "Sonnenlicht zwischen den Bäumen im Gelpetal.\nEiner dieser Sonntage, an denen man einfach draußen sein möchte. ☀️🌳",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Sonnenlicht fällt durch kahle Bäume, unten ein Bach",
+          "duration": 6.277777777777778
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/02.mp4",
+          "text": "Wald, Sonne und Vogelstimmen.\nGenau richtig zum Durchatmen.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/03.mp4",
+          "text": "Bachrauschen, Vogelstimmen, Wind.\nDie Geräuschkulisse ist ein Traum. 🌿",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/04.webp",
+          "text": "Einer meiner Lieblingsorte im Gelpetal.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Bach im Wald mit Sonnenspiegelung im Wasser",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/05.webp",
+          "text": "Die ersten Hummeln sind auch schon unterwegs.\nFrühling liegt in der Luft. 🐝",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Hummel im Moos zwischen Laub und einem Ast",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/gelpetal-hummel-erpel-2026-03-08/06.webp",
+          "text": "Vier Erpel beim Sonntagsausflug. 🦆",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Vier Stockentenerpel schwimmen hintereinander am Ufer entlang",
+          "duration": 6
+        }
+      ]
+    },
+    {
+      "id": "weihnachtslieder-koppelbaum-2025-12-24",
+      "title": "Weihnachtslieder, Gelpetal und ein Baum auf der Koppel · 24. Dezember 2025",
+      "publishedAt": "2025-12-24",
+      "description": "Nachklang vom Weihnachtsliedersingen, ein Streifzug durchs Gelpetal und ein geschmückter Baum auf der Pferdekoppel.",
+      "cover": "assets/momente/weihnachtslieder-koppelbaum-2025-12-24/vorschau.webp",
+      "coverAlt": "Geschmückte kleine Tanne auf einer Pferdekoppel, dahinter ein Pferd",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": false,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "image",
+          "src": "assets/momente/weihnachtslieder-koppelbaum-2025-12-24/01.webp",
+          "text": "War gestern beim Weihnachtsliedersingen 🎶\nSingen macht glücklich. Hab neulich noch in einem Podcast gehört, dass das wissenschaftlich erwiesen ist 🙂✨",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Großer Weihnachtsbaum mit warmweißen Lichterketten in der Nacht",
+          "duration": 8.277777777777779
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/weihnachtslieder-koppelbaum-2025-12-24/02.webp",
+          "text": "Heute durchs Gelpetal gestreift.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Kahler Buchenwald mit Sonne zwischen den Stämmen und Laub auf dem Boden",
+          "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/weihnachtslieder-koppelbaum-2025-12-24/03.webp",
+          "text": "Der geschmückte Baum fehlte, ein Ersatz stand auf der Koppel. 🎄",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Geschmückte kleine Tanne auf einer Pferdekoppel, dahinter ein Pferd",
+          "duration": 6
+        }
+      ]
+    },
+    {
+      "id": "herbst-too-perfect-2025-12-07",
+      "title": "Herbst und „When too perfect“ · 7. Dezember 2025",
+      "publishedAt": "2025-12-07",
+      "description": "Herbstwald, ein stiller Teich und ein Schild mit einem Satz von Nam June Paik, der gerade passt.",
+      "cover": "assets/momente/herbst-too-perfect-2025-12-07/vorschau.webp",
+      "coverAlt": "Schild auf Kies mit Herbstlaub: „When too perfect lieber Gott böse.“ Nam June Paik",
+      "provenance": {
+        "kind": "reconstructed",
+        "reviewed": false,
+        "sourceRecordingRef": null
+      },
+      "items": [
+        {
+          "type": "video",
+          "src": "assets/momente/herbst-too-perfect-2025-12-07/01.mp4",
+          "text": "Herbstlicht eingesammelt. 🍂",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "video",
+          "src": "assets/momente/herbst-too-perfect-2025-12-07/02.mp4",
+          "text": "Herbst nimmt Tempo raus.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          }
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/herbst-too-perfect-2025-12-07/03.webp",
+          "text": "Trifft's 👌",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "Schild auf Kies mit Herbstlaub: „When too perfect lieber Gott böse.“ Nam June Paik",
+          "duration": 6
+        }
+      ]
+    },
+    {
       "id": "plotin-chor-brot-2025-11-02",
       "title": "Plotin, Chor, Brot und Herbstwald · 2. November 2025",
       "publishedAt": "2025-11-02",
@@ -4660,6 +5217,22 @@
           },
           "alt": "Herbstwald mit Sonnenstrahlen und Laub auf dem Boden",
           "duration": 6
+        },
+        {
+          "type": "image",
+          "src": "assets/momente/plotin-chor-brot-2025-11-02/07.webp",
+          "text": "Ich habe ein bisschen mit KI-Videos rumgespielt. Schon beeindruckend und lustig, aber hat noch viel Luft nach oben.",
+          "textPosition": "bottom",
+          "fit": "contain",
+          "provenance": {
+            "kind": "reconstructed",
+            "reviewed": false,
+            "mediaMatchConfidence": null,
+            "sourceRecordingRef": null,
+            "matchMethod": "planning-chat-and-capture-time"
+          },
+          "alt": "KI-generiertes Standbild: Alexander mit roter Mario-Mütze auf einer Wiese, Wasserzeichen DIGEN AI",
+          "duration": 6.388888888888889
         }
       ]
     },
@@ -6576,7 +7149,8 @@
             "2026-09-15"
           ]
         }
-      ]
+      ],
+      "flaggeLand": "JP"
     },
     {
       "id": "la-palma-2026",
@@ -6716,7 +7290,8 @@
             "2026-12-21"
           ]
         }
-      ]
+      ],
+      "flaggeLand": "ES"
     }
   ],
   "reiseuebersicht": {
@@ -7229,7 +7804,8 @@
         "tage": [
           "2025-09-21",
           "2025-09-27"
-        ]
+        ],
+        "flaggeLand": "HR"
       }
     ]
   }
